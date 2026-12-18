@@ -1,5 +1,5 @@
 import { TextLink } from "@/components/ui/Button";
-import { MediaSlot } from "@/components/ui/MediaSlot";
+import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 
 /** The two equal divisions of IGCC, side by side. */
@@ -8,7 +8,7 @@ export function Divisions() {
     <section aria-label="IGCC divisions" className="bg-white py-section-sm">
       <div className="container-site grid gap-6 lg:grid-cols-2">
         <Reveal className="on-dark flex flex-col bg-navy-900 text-white">
-          <MediaSlot tone="dark" ratio="16/10" brief="gemologist at the microscope in an IGCC laboratory" />
+          <Photo src="/images/lab-gemologist-b.webp" alt="Gemologist examining a stone under a microscope" ratio="16/10" position="center 20%" />
           <div className="flex flex-1 flex-col p-8 md:p-12">
             <p className="eyebrow text-ice-400">IGCC Laboratory</p>
             <h2 className="mt-5 font-display text-display-3">Certification for the trade and the people it serves.</h2>
@@ -24,7 +24,7 @@ export function Divisions() {
           </div>
         </Reveal>
         <Reveal delay={0.08} className="flex flex-col bg-ice-100 text-navy-950">
-          <MediaSlot ratio="16/10" brief="students grading diamonds at the bench, School of Gemology" />
+          <Photo src="/images/school-class.webp" alt="Instructor explaining diamond proportions to a class" ratio="16/10" position="center 20%" />
           <div className="flex flex-1 flex-col p-8 md:p-12">
             <p className="eyebrow text-navy-700">IGCC School of Gemology</p>
             <h2 className="mt-5 font-display text-display-3">Gemology, taught next to a working laboratory.</h2>

@@ -57,6 +57,8 @@ web/
 
 No invented statistics, dates, testimonials, accreditations, addresses or
 prices. Anything IGCC has not confirmed is wrapped in `<Pending>` and shows as
-a dashed "IGCC to supply" note. Image slots use `<MediaSlot>` with a brief for
-the photograph needed, never stock photography. Report verification never
+a dashed "IGCC to supply" note. Photography in `public/images/` is cropped from AI-generated visuals IGCC
+supplied (2026-12-18), with every generated "IGCC" mark cropped out because
+it is not the real logo. Replace it with real photography before launch.
+Empty slots use `<MediaSlot>` with a brief for the photograph needed. Report verification never
 shows a simulated result.

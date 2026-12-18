@@ -1,7 +1,7 @@
 import { programmes } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { MediaSlot } from "@/components/ui/MediaSlot";
+import { Photo } from "@/components/ui/Photo";
 import { Pending } from "@/components/ui/Pending";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -26,7 +26,9 @@ export function School() {
                 Admission enquiry
               </ButtonLink>
             </div>
-            <MediaSlot className="mt-12 hidden lg:block" ratio="4/3" brief="classroom or practical session at the School of Gemology" />
+            <div className="mt-12 hidden lg:block">
+              <Photo src="/images/lab-gemologist.webp" alt="Practical training at the microscope" ratio="3/2" sizes="40vw" />
+            </div>
           </Reveal>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">

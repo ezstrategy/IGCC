@@ -3,6 +3,7 @@ import { Business } from "@/components/home/Business";
 import { ClosingCta } from "@/components/home/ClosingCta";
 import { Divisions } from "@/components/home/Divisions";
 import { Hero } from "@/components/home/Hero";
+import { ImageStrip } from "@/components/home/ImageStrip";
 import { Knowledge } from "@/components/home/Knowledge";
 import { Process } from "@/components/home/Process";
 import { School } from "@/components/home/School";
@@ -45,6 +46,7 @@ export default function HomePage() {
       <Hero />
       <Divisions />
       <Services />
+      <ImageStrip />
       <Process />
       <VerifyBand />
       <School />

@@ -38,7 +38,7 @@ function ServiceList({ title, items, offset }: { title: string; items: readonly 
 
 export function Services() {
   return (
-    <section aria-labelledby="services-title" className="bg-white py-section">
+    <section aria-labelledby="services-title" className="bg-white pt-section pb-section-sm">
       <div className="container-site">
         <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
