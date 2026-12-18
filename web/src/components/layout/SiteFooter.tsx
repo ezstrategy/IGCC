@@ -1,7 +1,6 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
-import { branches, footerNav, GSTIN_KERALA } from "@/content/site";
-import { BranchDetails } from "@/components/ui/BranchDetails";
+import { footerNav, GSTIN_KERALA } from "@/content/site";
 import { Logo } from "@/components/ui/Logo";
 
 async function currentYear() {
@@ -40,15 +39,6 @@ export async function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-16 grid gap-8 border-t border-white/10 pt-10 sm:grid-cols-2 lg:grid-cols-3">
-          {branches.map((b) => (
-            <div key={b.city}>
-              <p className="font-display text-xl text-white">{b.city}</p>
-              <p className="mt-1 text-sm">{b.state}</p>
-              <BranchDetails branch={b} tone="dark" className="mt-3" />
-            </div>
-          ))}
-        </div>
 
         <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-[0.8125rem] sm:flex-row sm:items-center sm:justify-between">
           <p>

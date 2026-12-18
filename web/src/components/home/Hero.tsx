@@ -5,7 +5,7 @@ import { Photo } from "@/components/ui/Photo";
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-white" aria-labelledby="hero-title">
-      <div className="container-site grid items-center gap-y-12 pt-16 pb-20 md:pt-24 lg:grid-cols-12 lg:gap-x-10 lg:pt-24 lg:pb-24">
+      <div className="container-site grid items-center gap-y-12 pt-12 pb-16 md:pt-16 lg:grid-cols-12 lg:gap-x-10 lg:pt-16 lg:pb-20">
         <div className="lg:col-span-7">
           <Eyebrow>Gemological laboratory · School of Gemology</Eyebrow>
           <h1 id="hero-title" className="mt-8 font-display text-display-1 font-normal text-navy-950">

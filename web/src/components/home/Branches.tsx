@@ -10,7 +10,7 @@ export function Branches() {
       <div className="container-site">
         <Reveal className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <Eyebrow index="06">Branches</Eyebrow>
+            <Eyebrow>Branches</Eyebrow>
             <h2 id="branches-title" className="mt-6 font-display text-display-2 text-navy-950">
               Kozhikode and Thrissur.
             </h2>
@@ -19,7 +19,7 @@ export function Branches() {
             Contact a branch
           </ButtonLink>
         </Reveal>
-        <div className="mt-16 grid gap-10 md:grid-cols-2 md:gap-8">
+        <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-8">
           {branches.map((b, i) => (
             <Reveal key={b.city} delay={i * 0.06}>
               <div className="border-t border-navy-900 pt-6">
