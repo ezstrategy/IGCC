@@ -60,5 +60,10 @@ prices. Anything IGCC has not confirmed is wrapped in `<Pending>` and shows as
 a dashed "IGCC to supply" note. Photography in `public/images/` was supplied by IGCC (AI-enhanced versions of
 its own photos, plus a few AI-generated macro shots). Crops exclude distorted
 logo marks, invented report documents, other labs' branding and watermarks.
+Only the real IGCC logo may appear in a photo (as on the wall in `lab-dark.webp`);
+`diamond-dish*.webp` are cropped to remove a non-official logo, and the branch map
+image was not used because it shows Mumbai, which is not operating.
+Enquiry forms never claim to send: until `NEXT_PUBLIC_ENQUIRY_API_ENABLED=true`
+they say nothing was sent and show the branch phone numbers.
 Empty slots use `<MediaSlot>` with a brief for the photograph needed. Report verification never
 shows a simulated result.

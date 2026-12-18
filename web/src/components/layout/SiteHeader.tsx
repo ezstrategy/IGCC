@@ -42,7 +42,7 @@ function UtilityBar() {
             </Link>
           </li>
           <li>
-            <Link href="/contact" className="transition-colors hover:text-white">
+            <Link href="/branches" className="transition-colors hover:text-white">
               Branches
             </Link>
           </li>

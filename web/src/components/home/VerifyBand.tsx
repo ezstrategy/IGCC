@@ -1,6 +1,6 @@
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
-import { FacetDiagram } from "./FacetDiagram";
+import { Photo } from "@/components/ui/Photo";
 import { VerifyForm } from "./VerifyForm";
 
 export function VerifyBand() {
@@ -22,7 +22,7 @@ export function VerifyBand() {
           </div>
         </Reveal>
         <Reveal delay={0.1} className="hidden lg:col-span-5 lg:col-start-8 lg:block">
-          <FacetDiagram className="w-full text-ice-300" />
+          <Photo src="/images/diamond-lab.webp" alt="A round brilliant diamond on a glass dish in an IGCC laboratory" ratio="1/1" sizes="40vw" className="rounded-3xl ring-1 ring-white/10" />
         </Reveal>
       </div>
     </section>

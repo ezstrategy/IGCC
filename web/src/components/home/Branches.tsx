@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { BranchDetails } from "@/components/ui/BranchDetails";
 import { Reveal } from "@/components/ui/Reveal";
+import { Photo } from "@/components/ui/Photo";
 
 export function Branches() {
   return (
@@ -21,7 +22,11 @@ export function Branches() {
             Contact a branch
           </ButtonLink>
         </Reveal>
-        <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-8">
+        <Reveal className="mt-12">
+          <Photo src="/images/branches-map.webp" alt="Map of India marking IGCC locations in Calicut, Thrissur and Mumbai" ratio="2/1" position="0% top" sizes="(min-width: 1376px) 1376px, 100vw" className="aspect-[4/3]! rounded-3xl md:aspect-[2/1]!" />
+          <p className="mt-3 text-sm text-muted">Mumbai is planned and not open yet.</p>
+        </Reveal>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
           {branches.map((b, i) => (
             <Reveal key={b.city} delay={i * 0.06}>
               <div className="glass h-full rounded-3xl p-7 md:p-9">

@@ -29,13 +29,13 @@ export function Hero() {
         <div className="relative lg:col-span-5">
           <div aria-hidden="true" className="glow-ice absolute -top-10 -left-10 size-64 opacity-70" />
           <Photo
-            src="/images/lab-team.webp"
-            alt="Gemologists at work in an IGCC laboratory"
-            ratio="1/1"
+            src="/images/lab-dark.webp"
+            alt="An IGCC laboratory with microscopes and grading screens, under the IGCC logo"
+            ratio="4/3"
             preload
-            position="100% center"
+            position="center"
             sizes="(min-width: 1024px) 40vw, 100vw"
-            className="rounded-3xl lg:aspect-[4/5]!"
+            className="rounded-3xl"
           />
           <div className="glass absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 sm:inset-x-6 sm:bottom-6">
             <div>
