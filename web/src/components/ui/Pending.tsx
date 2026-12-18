@@ -24,7 +24,7 @@ export function Pending({
   return (
     <span
       className={cn(
-        "inline-flex max-w-full items-start gap-2 rounded-xs border border-dashed px-2.5 py-1.5 font-mono text-[0.75rem] leading-snug",
+        "inline-flex max-w-full items-start gap-2 rounded-md border border-dashed px-2.5 py-1.5 font-mono text-[0.75rem] leading-snug",
         tone === "light"
           ? "border-navy-400 bg-white/70 text-navy-700"
           : "border-ice-400/50 bg-navy-950/40 text-ice-300",

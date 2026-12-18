@@ -6,7 +6,7 @@ export type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse" | "inv
 export type ButtonSize = "md" | "lg";
 
 const base =
-  "group inline-flex items-center justify-center gap-3 font-sans font-medium tracking-[0.01em] rounded-xs " +
+  "group inline-flex items-center justify-center gap-3 font-sans font-medium tracking-[0.01em] rounded-full " +
   "transition-[background-color,color,border-color] duration-200 ease-out-quart " +
   "disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap";
 

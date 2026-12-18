@@ -21,13 +21,22 @@ export function Business() {
             </ButtonLink>
           </div>
         </Reveal>
-        <Reveal delay={0.08} className="lg:col-span-7">
+        <Reveal delay={0.08} className="relative lg:col-span-7">
           <Photo
             src="/images/diamond-parcels.webp"
             alt="Sorting a parcel of small diamonds on a navy tray, with tweezers and a scale"
             ratio="16/10"
             sizes="(min-width: 1024px) 55vw, 100vw"
+            className="rounded-3xl"
           />
+          <ul className="glass-navy absolute inset-x-4 bottom-4 hidden flex-wrap gap-x-6 gap-y-2 rounded-2xl px-5 py-4 text-sm text-white sm:inset-x-6 sm:bottom-6 sm:flex">
+            {["Certification", "Screening", "Sorting", "Inscription"].map((s) => (
+              <li key={s} className="flex items-center gap-2">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-ice-400" />
+                {s}
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </section>

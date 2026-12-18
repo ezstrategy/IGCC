@@ -188,7 +188,40 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
-      <Block index="05" title="Buttons and links">
+      <Block index="05" title="Shape and glass">
+        <div className="flex flex-wrap items-end gap-4">
+          {[
+            ["md", "rounded-md"],
+            ["xl", "rounded-xl"],
+            ["2xl", "rounded-2xl"],
+            ["3xl", "rounded-3xl"],
+            ["full", "rounded-full"],
+          ].map(([k, c]) => (
+            <div key={k} className="text-center">
+              <div className={`size-20 border border-navy-300 bg-navy-50 ${c}`} />
+              <p className="mt-2 font-mono text-xs text-navy-500">{k}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="relative overflow-hidden rounded-3xl bg-ice-50 p-8">
+            <div aria-hidden="true" className="glow-ice absolute -top-10 -right-10 size-56" />
+            <div className="glass relative rounded-2xl p-6">
+              <p className="font-mono text-xs text-navy-600">glass</p>
+              <p className="mt-2 font-display text-2xl text-navy-950">Frosted white over ice.</p>
+            </div>
+          </div>
+          <div className="on-dark relative overflow-hidden rounded-3xl bg-navy-950 p-8 text-white">
+            <div aria-hidden="true" className="glow-ice absolute -bottom-16 -left-10 size-56 opacity-30" />
+            <div className="glass-dark relative rounded-2xl p-6">
+              <p className="font-mono text-xs text-navy-300">glass-dark</p>
+              <p className="mt-2 font-display text-2xl">Frosted panel on navy.</p>
+            </div>
+          </div>
+        </div>
+      </Block>
+
+      <Block index="06" title="Buttons and links">
         <div className="flex flex-wrap items-center gap-4">
           <Button>Primary</Button>
           <Button arrow>Primary with arrow</Button>
@@ -219,7 +252,7 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
-      <Block index="06" title="Forms">
+      <Block index="07" title="Forms">
         <form className="grid max-w-3xl gap-6 md:grid-cols-2" aria-label="Form component examples">
           <Field id="ds-name" label="Full name" required>
             <Input id="ds-name" autoComplete="name" />
@@ -252,7 +285,7 @@ export default function DesignSystemPage() {
         </p>
       </Block>
 
-      <Block index="07" title="Verification form">
+      <Block index="08" title="Verification form">
         <div className="on-dark max-w-3xl bg-navy-950 p-8 md:p-12">
           <VerifyForm />
         </div>
@@ -261,7 +294,7 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
-      <Block index="08" title="Content gaps and image slots">
+      <Block index="09" title="Content gaps and image slots">
         <div className="grid gap-8 md:grid-cols-2">
           <div className="space-y-4">
             <Pending>branch phone number</Pending>

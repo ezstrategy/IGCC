@@ -28,7 +28,7 @@ export function Photo({
   position?: string;
 }) {
   return (
-    <figure className={cn("relative overflow-hidden bg-navy-900", className)} style={{ aspectRatio: ratio }}>
+    <figure className={cn("relative isolate overflow-hidden rounded-2xl bg-navy-900", className)} style={{ aspectRatio: ratio }}>
       <Image src={src} alt={alt} fill sizes={sizes} preload={preload} className="object-cover" style={{ objectPosition: position }} />
     </figure>
   );

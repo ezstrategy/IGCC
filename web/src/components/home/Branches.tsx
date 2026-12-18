@@ -6,8 +6,10 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function Branches() {
   return (
-    <section aria-labelledby="branches-title" className="bg-white py-section">
-      <div className="container-site">
+    <section aria-labelledby="branches-title" className="relative overflow-hidden bg-ice-50 py-section">
+      <div aria-hidden="true" className="glow-ice absolute -top-24 right-0 size-[30rem] opacity-60" />
+      <div aria-hidden="true" className="glow-ice absolute bottom-0 -left-24 size-[24rem] opacity-50" />
+      <div className="container-site relative">
         <Reveal className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
             <Eyebrow>Branches</Eyebrow>
@@ -22,7 +24,7 @@ export function Branches() {
         <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-8">
           {branches.map((b, i) => (
             <Reveal key={b.city} delay={i * 0.06}>
-              <div className="border-t border-navy-900 pt-6">
+              <div className="glass h-full rounded-3xl p-7 md:p-9">
                 <h3 className="font-display text-display-4 text-navy-950">
                   {b.city}
                   {b.alias && <span className="ml-2 text-lg text-navy-500">({b.alias})</span>}

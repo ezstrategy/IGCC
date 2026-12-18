@@ -61,9 +61,10 @@ function MegaPanel({ group, id, onNavigate }: { group: NavGroup; id: string; onN
       animate={{ opacity: 1, y: 0 }}
       exit={reduce ? undefined : { opacity: 0, y: -6 }}
       transition={{ duration: 0.22, ease: [0.25, 1, 0.5, 1] }}
-      className="absolute inset-x-0 top-full border-t border-line bg-white shadow-[0_24px_48px_-24px_rgb(7_31_54/0.25)]"
+      className="absolute inset-x-0 top-full pt-3"
     >
-      <div className="container-site grid grid-cols-12 gap-10 py-12">
+      <div className="container-site">
+      <div className="glass grid grid-cols-12 gap-10 rounded-3xl bg-white/80! p-10">
         <div className="col-span-3">
           <p className="font-display text-display-4 text-navy-950">{group.label}</p>
           <Link
@@ -94,7 +95,7 @@ function MegaPanel({ group, id, onNavigate }: { group: NavGroup; id: string; onN
           <Link
             href={group.feature.href}
             onClick={onNavigate}
-            className="on-dark group col-span-3 flex flex-col justify-between bg-navy-900 p-7 text-white transition-colors hover:bg-navy-950"
+            className="on-dark group col-span-3 flex flex-col justify-between rounded-2xl bg-navy-900 p-7 text-white transition-colors hover:bg-navy-950"
           >
             <span className="eyebrow text-ice-400">Featured</span>
             <span>
@@ -103,6 +104,7 @@ function MegaPanel({ group, id, onNavigate }: { group: NavGroup; id: string; onN
             </span>
           </Link>
         )}
+      </div>
       </div>
     </motion.div>
   );
@@ -120,7 +122,7 @@ function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
           animate={{ opacity: 1 }}
           exit={reduce ? undefined : { opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-x-0 top-(--header-h) bottom-0 z-40 overflow-y-auto bg-white lg:hidden"
+          className="fixed inset-x-0 top-(--header-h) bottom-0 z-40 overflow-y-auto bg-white/88 backdrop-blur-2xl lg:hidden"
         >
           <nav aria-label="Main" className="container-site pt-4 pb-12">
             <ul className="divide-y divide-line border-b border-line">
@@ -234,8 +236,8 @@ export function SiteHeader() {
       <UtilityBar />
       <header
         className={cn(
-          "sticky top-0 z-50 bg-white transition-shadow duration-300",
-          (scrolled || openMenu) && "shadow-[0_1px_0_var(--color-line)]",
+          "sticky top-0 z-50 border-b border-transparent bg-white/72 backdrop-blur-xl backdrop-saturate-150 transition-[box-shadow,border-color,background-color] duration-300",
+          (scrolled || openMenu) && "border-line/70 bg-white/65 shadow-[0_12px_32px_-24px_rgb(7_31_54/0.35)]",
         )}
         onMouseLeave={scheduleClose}
         onMouseEnter={cancelClose}

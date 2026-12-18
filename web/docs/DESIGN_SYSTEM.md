@@ -6,8 +6,9 @@ Tokens: `src/app/globals.css`. Components: `src/components/ui/`.
 ## Direction
 
 A premium international gemological institution: calm, exact, editorial.
-Large serif headlines, generous white space, hairline rules, near-square
-corners. Lists and rules instead of stacks of cards. Motion is quiet: a fade-up
+Large serif headlines, generous white space, hairline rules, soft rounded
+corners and frosted glass where a surface sits over a photograph or a glow.
+Lists and rules for content; glass panels only for the few things that float. Motion is quiet: a fade-up
 on entry, a line drawing in the hero, nothing that loops or decorates.
 
 ## Logo
@@ -35,7 +36,9 @@ such as `bg-amber-500` does not exist.
 | `navy-50`…`300` | | Light grounds, rules, borders |
 | `muted` | #4A6580 | Secondary body text on white (passes WCAG AA) |
 
-Rules: no gold, champagne, bronze or other hues. No decorative gradients.
+Rules: no gold, champagne, bronze or other hues. No decorative gradients; the
+only exception is the blurred `glow-ice` placed behind glass so it has something
+to frost.
 Ice blue is never used for text on white (contrast too low). Errors use ink,
 an icon and wording, not red.
 
@@ -70,6 +73,23 @@ an icon and wording, not red.
 | SiteHeader | `layout/SiteHeader.tsx` | Utility bar, mega menu, full-screen mobile nav, Esc closes |
 | SiteFooter | `layout/SiteFooter.tsx` | Navigation, branches, legal |
 | VerifyForm | `home/VerifyForm.tsx` | Validates input; never simulates a result |
+
+## Shape and glass
+
+Radius tokens: `xs` 4px, `sm` 8px, `md` 12px, `lg` 16px, `xl` 20px, `2xl` 28px, `3xl` 36px.
+
+- Buttons and the verify input are pills (`rounded-full`).
+- Form fields and content notes use `rounded-md`.
+- Photos default to `rounded-2xl`; large feature photos and panels use `rounded-3xl`.
+
+Glass utilities, in brand colours only:
+
+- `glass`: frosted white (68% white, 20px blur, white hairline and inner highlight). Use it over photos, ice glows and the header.
+- `glass-dark`: 7% white on navy or ink, for panels inside dark sections such as the verify form.
+- `glass-navy`: translucent navy for captions over bright photos.
+- `glow-ice`: a blurred ice radial placed behind glass. Keep it at or below 70% opacity, and never put text on a glow without glass.
+
+Glass must keep text at WCAG AA contrast: put navy text on `glass`, and white text on `glass-dark` or `glass-navy`.
 
 ## Accessibility
 

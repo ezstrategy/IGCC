@@ -27,6 +27,7 @@ export function Hero() {
           </div>
         </div>
         <div className="relative lg:col-span-5">
+          <div aria-hidden="true" className="glow-ice absolute -top-10 -left-10 size-64 opacity-70" />
           <Photo
             src="/images/lab-team.webp"
             alt="Gemologists at work in an IGCC laboratory"
@@ -34,8 +35,20 @@ export function Hero() {
             preload
             position="100% center"
             sizes="(min-width: 1024px) 40vw, 100vw"
-            className="lg:-mr-[var(--spacing-gutter)] lg:aspect-[4/5]!"
+            className="rounded-3xl lg:aspect-[4/5]!"
           />
+          <div className="glass absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 sm:inset-x-6 sm:bottom-6">
+            <div>
+              <p className="eyebrow text-navy-600">Laboratories</p>
+              <p className="mt-1.5 font-display text-lg whitespace-nowrap text-navy-950 sm:text-xl">Kozhikode · Thrissur</p>
+            </div>
+            <a
+              href="#verify"
+              className="shrink-0 rounded-full bg-navy-900 px-3.5 py-2 text-[0.8125rem] sm:px-4 sm:py-2.5 sm:text-sm font-medium text-white transition-colors hover:bg-navy-950"
+            >
+              Verify a report
+            </a>
+          </div>
         </div>
       </div>
       <div className="container-site">

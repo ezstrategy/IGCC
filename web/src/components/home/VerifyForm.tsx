@@ -63,7 +63,7 @@ export function VerifyForm({ tone = "dark", className }: { tone?: "dark" | "ligh
           aria-describedby={state.kind !== "idle" ? errorId : undefined}
           placeholder="Enter report number"
           className={cn(
-            "h-14 w-full rounded-xs sm:flex-1 border px-5 font-mono text-lg tracking-[0.06em] outline-none transition-colors",
+            "h-14 w-full rounded-full sm:flex-1 border px-5 font-mono text-lg tracking-[0.06em] outline-none transition-colors",
             dark
               ? "border-white/25 bg-white/5 text-white placeholder:text-navy-400 focus:border-ice-400 focus:ring-1 focus:ring-ice-400"
               : "border-navy-300 bg-white text-ink placeholder:text-navy-400 focus:border-navy-900 focus:ring-1 focus:ring-navy-900",
