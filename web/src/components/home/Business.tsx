@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 
 const audiences = [
@@ -26,6 +27,15 @@ export function Business() {
               Start a business enquiry
             </ButtonLink>
           </div>
+        </Reveal>
+        <Reveal className="mt-16">
+          <Photo
+            src="/images/diamond-parcels.webp"
+            alt="Sorting a parcel of small diamonds on a navy tray, with tweezers and a scale"
+            ratio="21/9"
+            sizes="100vw"
+            className="max-md:aspect-[4/3]!"
+          />
         </Reveal>
         <div className="mt-16 grid gap-px bg-white/12 md:grid-cols-3">
           {audiences.map((a, i) => (

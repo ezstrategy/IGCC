@@ -27,7 +27,7 @@ export function School() {
               </ButtonLink>
             </div>
             <div className="mt-12 hidden lg:block">
-              <Photo src="/images/lab-gemologist.webp" alt="Practical training at the microscope" ratio="3/2" sizes="40vw" />
+              <Photo src="/images/gemologist-microscope.webp" alt="Practical training at the gemological microscope" ratio="3/2" sizes="40vw" position="62% center" />
             </div>
           </Reveal>
         </div>

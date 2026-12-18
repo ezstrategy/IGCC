@@ -1,5 +1,6 @@
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
+import { FacetDiagram } from "./FacetDiagram";
 import { VerifyForm } from "./VerifyForm";
 
 const notes = [
@@ -25,6 +26,7 @@ export function VerifyBand() {
           <VerifyForm className="mt-12 max-w-xl" />
         </Reveal>
         <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
+          <FacetDiagram className="mb-10 hidden w-full max-w-md text-ice-300 lg:block" />
           <dl className="divide-y divide-white/10 border-y border-white/10">
             {notes.map((n) => (
               <div key={n.title} className="py-7">

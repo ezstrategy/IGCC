@@ -57,8 +57,8 @@ web/
 
 No invented statistics, dates, testimonials, accreditations, addresses or
 prices. Anything IGCC has not confirmed is wrapped in `<Pending>` and shows as
-a dashed "IGCC to supply" note. Photography in `public/images/` is cropped from AI-generated visuals IGCC
-supplied (2026-12-18), with every generated "IGCC" mark cropped out because
-it is not the real logo. Replace it with real photography before launch.
+a dashed "IGCC to supply" note. Photography in `public/images/` was supplied by IGCC (AI-enhanced versions of
+its own photos, plus a few AI-generated macro shots). Crops exclude distorted
+logo marks, invented report documents, other labs' branding and watermarks.
 Empty slots use `<MediaSlot>` with a brief for the photograph needed. Report verification never
 shows a simulated result.

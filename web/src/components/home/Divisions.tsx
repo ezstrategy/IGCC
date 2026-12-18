@@ -8,7 +8,7 @@ export function Divisions() {
     <section aria-label="IGCC divisions" className="bg-white py-section-sm">
       <div className="container-site grid gap-6 lg:grid-cols-2">
         <Reveal className="on-dark flex flex-col bg-navy-900 text-white">
-          <Photo src="/images/lab-gemologist-b.webp" alt="Gemologist examining a stone under a microscope" ratio="16/10" position="center 20%" />
+          <Photo src="/images/gemologist-tweezers.webp" alt="Gemologist examining a diamond held in tweezers" ratio="16/10" position="center 40%" />
           <div className="flex flex-1 flex-col p-8 md:p-12">
             <p className="eyebrow text-ice-400">IGCC Laboratory</p>
             <h2 className="mt-5 font-display text-display-3">Certification for the trade and the people it serves.</h2>

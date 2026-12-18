@@ -1,6 +1,6 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { FacetDiagram } from "./FacetDiagram";
+import { Photo } from "@/components/ui/Photo";
 
 export function Hero() {
   return (
@@ -27,9 +27,15 @@ export function Hero() {
           </div>
         </div>
         <div className="relative lg:col-span-5">
-          <div className="relative mx-auto aspect-[13/10] w-full max-w-[560px] text-navy-900 lg:max-w-none">
-            <FacetDiagram className="h-full w-full" />
-          </div>
+          <Photo
+            src="/images/lab-team.webp"
+            alt="Gemologists at work in an IGCC laboratory"
+            ratio="1/1"
+            preload
+            position="100% center"
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            className="lg:-mr-[var(--spacing-gutter)] lg:aspect-[4/5]!"
+          />
         </div>
       </div>
       <div className="container-site">

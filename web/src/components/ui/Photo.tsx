@@ -4,10 +4,10 @@ import { cn } from "./cn";
 /**
  * Art-directed photograph in a fixed-ratio frame.
  *
- * Current images (public/images/) are crops of AI-generated visuals supplied
- * by IGCC on 2026-12-18. Every crop excludes the generated "IGCC" marks,
- * because they are not the real logo. Replace them with photography of IGCC's
- * own laboratory, classroom and team before launch.
+ * Images in public/images/ were supplied by IGCC on 2026-12-18: AI-enhanced
+ * versions of IGCC's own photographs, plus a few AI-generated macro shots.
+ * Crops exclude distorted logo marks (coats, lanyards), invented report
+ * documents and other labs' branding, and the generator watermark.
  */
 export function Photo({
   src,
