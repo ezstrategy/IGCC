@@ -28,7 +28,7 @@ function UtilityBar() {
     <div className="on-dark hidden bg-navy-950 text-navy-300 md:block">
       <div className="container-site flex h-9 items-center justify-between text-[0.8125rem]">
         <p className="tracking-[0.02em]">
-          Laboratories in Kozhikode, Thrissur and Mumbai
+          Laboratories in Kozhikode (Calicut) and Thrissur, Kerala
         </p>
         <ul className="flex items-center gap-7">
           <li>

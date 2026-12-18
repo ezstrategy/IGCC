@@ -15,7 +15,7 @@ export function Hero() {
           </h1>
           <p className="mt-8 max-w-xl text-lead text-muted">
             IGCC certifies natural and laboratory-grown diamonds, gemstones and jewellery at its laboratories in
-            Kozhikode, Thrissur and Mumbai, and teaches gemology through the IGCC School of Gemology.
+            Kozhikode (Calicut) and Thrissur, and teaches gemology through the IGCC School of Gemology.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <ButtonLink href="/laboratory" size="lg" arrow>

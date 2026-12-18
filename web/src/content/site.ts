@@ -75,11 +75,45 @@ export const programmes = [
   { name: "Career and placement assistance", summary: "Support in moving from the classroom into the trade." },
 ] as const;
 
-export const branches = [
-  { city: "Kozhikode", alias: "Calicut", state: "Kerala", pending: "Street address, phone, hours and map link" },
-  { city: "Thrissur", state: "Kerala", pending: "Street address, phone, hours and map link" },
-  { city: "Mumbai", state: "Maharashtra", pending: "Street address, phone, hours and map link" },
-] as const;
+export type Branch = {
+  city: string;
+  alias?: string;
+  state: string;
+  /** Postal address lines, exactly as supplied by IGCC. Empty until confirmed. */
+  address: string[];
+  postalCode?: string;
+  /** Display phone and tel: value. */
+  phone?: { display: string; tel: string };
+  /** What IGCC still has to supply for this branch. */
+  pending: string;
+};
+
+/**
+ * Branch details supplied by IGCC on 2026-12-18.
+ * The Mumbai branch is not operating, so it is not listed (IGCC, 2026-12-18).
+ */
+export const branches: Branch[] = [
+  {
+    city: "Kozhikode",
+    alias: "Calicut",
+    state: "Kerala",
+    address: ["60/4075 Tharif Arcade, First Floor", "Mini Bypass Road, Puthyara", "Calicut 673004"],
+    postalCode: "673004",
+    phone: { display: "+91 85929 95500", tel: "+918592995500" },
+    pending: "opening hours and map link",
+  },
+  {
+    city: "Thrissur",
+    state: "Kerala",
+    address: ["11/799-K, Thanickal James Tower", "Veliyannur Ring Road", "Thrissur 680021"],
+    postalCode: "680021",
+    phone: { display: "+91 85929 85500", tel: "+918592985500" },
+    pending: "opening hours and map link",
+  },
+];
+
+/** GSTIN supplied by IGCC for the Kerala branches. */
+export const GSTIN_KERALA = "32AAIFI2282G1ZL";
 
 export const mainNav: NavGroup[] = [
   {

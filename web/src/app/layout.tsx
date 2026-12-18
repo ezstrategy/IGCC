@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: "%s | IGCC",
   },
   description:
-    "Diamond, laboratory-grown diamond, gemstone and jewellery certification in Kozhikode, Thrissur and Mumbai, and gemology courses at the IGCC School of Gemology.",
+    "Diamond, laboratory-grown diamond, gemstone and jewellery certification in Kozhikode (Calicut) and Thrissur, Kerala, and gemology courses at the IGCC School of Gemology.",
   openGraph: {
     type: "website",
     siteName: "IGCC",

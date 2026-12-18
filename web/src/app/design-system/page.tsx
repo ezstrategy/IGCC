@@ -237,7 +237,6 @@ export default function DesignSystemPage() {
               </option>
               <option>Kozhikode</option>
               <option>Thrissur</option>
-              <option>Mumbai</option>
             </Select>
           </Field>
           <Field id="ds-msg" label="Message" className="md:col-span-2">
