@@ -1,0 +1,62 @@
+# IGCC 2.0 website (`web/`)
+
+The new public website for the International Gemological Certification Centre.
+Phase 2 of the IGCC 2.0 rebuild: design system and homepage.
+
+This folder is separate from everything else in this repository. It does not
+touch the Instagram poster at the repo root, the live site at www.igcc.in,
+any server, or DNS.
+
+## Stack
+
+- Next.js 16 (App Router, TypeScript strict)
+- Tailwind CSS 4 (tokens in `src/app/globals.css`)
+- Motion (Framer Motion) for reveal and draw animations, all respecting `prefers-reduced-motion`
+- Fonts via `next/font`: Newsreader (display), Inter Tight (UI/body), JetBrains Mono (report numbers)
+
+## Run it
+
+```bash
+cd web
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+npm run lint
+```
+
+Pages so far:
+
+- `/` homepage
+- `/design-system` living reference for tokens and components (not indexed)
+
+## Environment
+
+Copy `.env.example` to `.env.local`. Nothing secret is needed yet.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SHOW_CONTENT_NOTES` | shown | Set `false` to hide the "IGCC to supply" markers |
+| `NEXT_PUBLIC_VERIFY_API_ENABLED` | off | Leave off until the Phase 5 verification integration exists |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | off | Only `true` on the final production deployment |
+| `NEXT_PUBLIC_SITE_URL` | https://www.igcc.in | Canonical base URL for metadata |
+
+## Folder structure
+
+```
+web/
+  docs/DESIGN_SYSTEM.md        rules for colour, type, spacing, components, content
+  public/brand/                official IGCC logo files, unmodified copies of ../assets
+  src/app/                     routes (layout, homepage, design-system)
+  src/components/ui/           design-system primitives (Button, Field, Logo, Pending, ...)
+  src/components/layout/       header with mega menu and mobile nav, footer
+  src/components/home/         homepage sections
+  src/content/site.ts          navigation, services, programmes, branches (CMS stand-in)
+```
+
+## Content honesty rules
+
+No invented statistics, dates, testimonials, accreditations, addresses or
+prices. Anything IGCC has not confirmed is wrapped in `<Pending>` and shows as
+a dashed "IGCC to supply" note. Image slots use `<MediaSlot>` with a brief for
+the photograph needed, never stock photography. Report verification never
+shows a simulated result.

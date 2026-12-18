@@ -1,0 +1,40 @@
+import { ButtonLink } from "@/components/ui/Button";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { FacetDiagram } from "./FacetDiagram";
+
+export function Hero() {
+  return (
+    <section className="relative overflow-hidden bg-white" aria-labelledby="hero-title">
+      <div className="container-site grid items-center gap-y-12 pt-16 pb-20 md:pt-24 lg:grid-cols-12 lg:gap-x-10 lg:pt-24 lg:pb-24">
+        <div className="lg:col-span-7">
+          <Eyebrow>Gemological laboratory · School of Gemology</Eyebrow>
+          <h1 id="hero-title" className="mt-8 font-display text-display-1 font-normal text-navy-950">
+            Every stone,
+            <br />
+            <em className="text-navy-700">examined</em> with care.
+          </h1>
+          <p className="mt-8 max-w-xl text-lead text-muted">
+            IGCC certifies natural and laboratory-grown diamonds, gemstones and jewellery at its laboratories in
+            Kozhikode, Thrissur and Mumbai, and teaches gemology through the IGCC School of Gemology.
+          </p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <ButtonLink href="/laboratory" size="lg" arrow>
+              Laboratory services
+            </ButtonLink>
+            <ButtonLink href="/school" size="lg" variant="secondary">
+              School of Gemology
+            </ButtonLink>
+          </div>
+        </div>
+        <div className="relative lg:col-span-5">
+          <div className="relative mx-auto aspect-[13/10] w-full max-w-[560px] text-navy-900 lg:max-w-none">
+            <FacetDiagram className="h-full w-full" />
+          </div>
+        </div>
+      </div>
+      <div className="container-site">
+        <div className="h-px bg-line" />
+      </div>
+    </section>
+  );
+}

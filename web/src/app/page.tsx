@@ -1,0 +1,41 @@
+import { Branches } from "@/components/home/Branches";
+import { Business } from "@/components/home/Business";
+import { ClosingCta } from "@/components/home/ClosingCta";
+import { Divisions } from "@/components/home/Divisions";
+import { Hero } from "@/components/home/Hero";
+import { Knowledge } from "@/components/home/Knowledge";
+import { Process } from "@/components/home/Process";
+import { School } from "@/components/home/School";
+import { Services } from "@/components/home/Services";
+import { VerifyBand } from "@/components/home/VerifyBand";
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "International Gemological Certification Centre",
+  alternateName: "IGCC",
+  url: "https://www.igcc.in",
+  logo: "https://www.igcc.in/brand/logo-stacked-navy.png",
+  // Addresses, phone numbers and sameAs profiles are added once IGCC confirms them.
+};
+
+export default function HomePage() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
+      <Hero />
+      <Divisions />
+      <Services />
+      <Process />
+      <VerifyBand />
+      <School />
+      <Business />
+      <Branches />
+      <Knowledge />
+      <ClosingCta />
+    </>
+  );
+}
