@@ -9,8 +9,10 @@ to switch back to until the new site passes acceptance.
 
 - [ ] Turn off `APP_DEBUG` on the current server (Phase 1 audit, critical).
 - [ ] Share the current site's source and database schema (read-only), so the
-      certificate table, the verification query and the URLs printed in report
-      QR codes are known.
+      verification query can be written. Known so far: report QR codes open
+      `igcc.in/certificate/{report number}` (the new site redirects these to
+      `/verify?report=…`); current reports are in `certificates`, older
+      6-digit reports in `old_certificate`, looked up by `summary_no`.
 - [ ] Confirm content still marked "IGCC to supply": branch hours and map
       links, course durations, fees, eligibility and batches (entered in the
       admin), certification process and turnaround, About story, privacy and
@@ -36,13 +38,19 @@ to switch back to until the new site passes acceptance.
 ## 2. Connect verification (read-only)
 
 1. On the certificate database (MySQL, current server), create a user with
-   `SELECT` on the certificate table only, reachable from the new server's IP.
-2. Set `VERIFY_SOURCE=mysql`, `VERIFY_MYSQL_URL`, `VERIFY_SQL` (one SELECT with
-   one `?`), `VERIFY_FIELDS` and `VERIFY_DATE_COLUMN` from the real schema.
-3. Test with real report numbers supplied by IGCC: found, not found, and a
+   `SELECT` on `certificates` and `old_certificate` only, reachable from the
+   new server's IP.
+2. Set `VERIFY_SOURCE=mysql`, `VERIFY_MYSQL_URL`, `VERIFY_SQL`, `VERIFY_FIELDS`
+   and `VERIFY_DATE_COLUMN` from the real schema. `VERIFY_SQL` is one SELECT;
+   every `?` receives the report number, so both tables can be searched with a
+   `UNION ALL` that selects the same column aliases from each, for example
+   `SELECT … FROM certificates WHERE <number column> = ? UNION ALL SELECT … FROM old_certificate WHERE summary_no = ? LIMIT 1`.
+3. Test old QR links: `https://<staging>/certificate/<number>` for a current
+   and a 6-digit report must open the result.
+4. Test with real report numbers supplied by IGCC: found, not found, and a
    number with a different case or spacing. Compare every field with the
    printed report.
-4. Only then set `VERIFY_ENABLED=true` and rebuild `web`.
+5. Only then set `VERIFY_ENABLED=true` and rebuild `web`.
 
 ## 3. Acceptance (IGCC signs off)
 

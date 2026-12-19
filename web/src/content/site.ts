@@ -182,9 +182,6 @@ export const reportTypes = [
   { code: "G", name: "Gemstone Identification Report", text: "For coloured gemstones." },
 ] as const;
 
-/** Example of IGCC's report number format: IGCC-{branch}-{type}-{year}-{serial} (confirmed 2026-12-19). */
-export const REPORT_NUMBER_EXAMPLE = "IGCC-CLT-D-26-000123";
-
 export type Article = { slug: string; title: string; summary: string; body: { heading?: string; text: string }[]; image: { src: string; alt: string } };
 
 /**

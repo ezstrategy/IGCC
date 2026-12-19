@@ -45,9 +45,9 @@ for (const [w, h, label] of [[390, 844, "phone"], [1440, 900, "desktop"]]) {
 // 2. Old URLs redirect to their merged pages.
 {
   const page = await browser.newPage();
-  for (const [from, to] of [["/laboratory/diamond-grading", "/laboratory"], ["/school/courses", "/school"], ["/branches", "/contact"]]) {
+  for (const [from, to] of [["/laboratory/diamond-grading", "/laboratory"], ["/school/courses", "/school"], ["/branches", "/contact"], ["/certificate/26CB000001", "/verify?report=26CB000001"]]) {
     await page.goto(BASE + from);
-    check(new URL(page.url()).pathname === to, `redirect ${from} -> ${to}`, page.url());
+    check((({ pathname, search }) => pathname + search)(new URL(page.url())) === to, `redirect ${from} -> ${to}`, page.url());
   }
   // Mobile menu opens and navigates.
   await page.setViewportSize({ width: 390, height: 844 });

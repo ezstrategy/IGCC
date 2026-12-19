@@ -32,7 +32,10 @@ export class MysqlCertificateSource implements CertificateSource {
   }
 
   async find(reportNumber: string) {
-    const [rows] = await this.pool.query({ sql: this.config.VERIFY_SQL, values: [reportNumber], timeout: 5000 });
+    // Every ? in VERIFY_SQL gets the report number, so one SELECT can UNION the current
+    // and older certificate tables.
+    const values = Array.from(this.config.VERIFY_SQL.matchAll(/\?/g), () => reportNumber);
+    const [rows] = await this.pool.query({ sql: this.config.VERIFY_SQL, values, timeout: 5000 });
     const row = (rows as Record<string, unknown>[])[0];
     if (!row) return null;
     const str = (v: unknown) => (v == null ? "" : String(v));

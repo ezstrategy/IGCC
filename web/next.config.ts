@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
       // Old www.igcc.in (Laravel) addresses. Confirm the full list, including the
       // exact URL printed in report QR codes, before cutover (deploy/CUTOVER.md).
       { source: "/certificate", destination: "/verify", permanent: true },
+      // QR codes on printed reports open igcc.in/certificate/{report number}. Keep them working.
+      { source: "/certificate/:number", destination: "/verify?report=:number", permanent: false },
       { source: "/login", destination: "https://admin.igcc.in/", permanent: false },
       { source: "/about-us", destination: "/about", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
