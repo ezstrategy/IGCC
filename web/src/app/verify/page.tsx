@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { LIVE_SITE_URL } from "@/content/site";
+import Link from "next/link";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Pending } from "@/components/ui/Pending";
 import { Breadcrumbs } from "@/components/page/PageHero";
 import { FacetDiagram } from "@/components/home/FacetDiagram";
 import { VerifyForm } from "@/components/home/VerifyForm";
@@ -36,26 +35,16 @@ export default function VerifyPage() {
           </div>
         </div>
       </section>
-      <section className="bg-white py-section">
-        <div className="container-site grid gap-6 md:grid-cols-3">
+      <section className="bg-white py-section-sm">
+        <div className="container-site grid gap-4 md:grid-cols-2">
           <div className="rounded-3xl bg-navy-50 p-7">
             <h2 className="font-display text-2xl text-navy-950">Where to find the number</h2>
-            <p className="mt-3 leading-relaxed text-navy-800">The report number is printed on your IGCC report.</p>
-            <Pending className="mt-5">a picture of a report showing where the number is</Pending>
+            <p className="mt-2 leading-relaxed text-navy-800">The report number is printed on your IGCC report. Type it exactly as shown.</p>
           </div>
           <div className="rounded-3xl bg-navy-50 p-7">
-            <h2 className="font-display text-2xl text-navy-950">What you will see</h2>
-            <p className="mt-3 leading-relaxed text-navy-800">A match shows the details IGCC recorded for that report, so you can compare them with your copy.</p>
-            <Pending className="mt-5">which report details are shown online</Pending>
-          </div>
-          <div className="rounded-3xl bg-navy-50 p-7">
-            <h2 className="font-display text-2xl text-navy-950">Until this is connected</h2>
-            <p className="mt-3 leading-relaxed text-navy-800">
-              Verify reports on the current website at{" "}
-              <a href={LIVE_SITE_URL} className="font-medium text-navy-900 underline underline-offset-4">
-                www.igcc.in
-              </a>
-              .
+            <h2 className="font-display text-2xl text-navy-950">If it does not match</h2>
+            <p className="mt-2 leading-relaxed text-navy-800">
+              Call the <Link href="/contact" className="font-medium text-navy-900 underline underline-offset-4">Kozhikode or Thrissur branch</Link> before relying on the report.
             </p>
           </div>
         </div>

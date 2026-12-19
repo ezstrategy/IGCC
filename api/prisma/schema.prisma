@@ -1,0 +1,127 @@
+// IGCC 2.0 application database (PostgreSQL).
+// This is a NEW database for the new site. It never stores or changes certificate
+// records: report verification reads IGCC's existing certificate data read-only
+// (see src/verify).
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN // manages users and everything else
+  STAFF // handles enquiries
+  EDITOR // edits courses, batches and content
+}
+
+model AdminUser {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  name           String
+  passwordHash   String
+  role           Role      @default(STAFF)
+  totpSecret     String?
+  totpEnabled    Boolean   @default(false)
+  failedLogins   Int       @default(0)
+  lockedUntil    DateTime?
+  active         Boolean   @default(true)
+  lastLoginAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  auditLogs      AuditLog[]
+}
+
+enum EnquiryType {
+  GENERAL
+  ADMISSION
+  BUSINESS
+}
+
+enum EnquiryStatus {
+  NEW
+  IN_PROGRESS
+  CLOSED
+  SPAM
+}
+
+model Enquiry {
+  id        String        @id @default(cuid())
+  type      EnquiryType
+  status    EnquiryStatus @default(NEW)
+  name      String
+  phone     String
+  email     String?
+  branch    String
+  topic     String?
+  message   String?
+  note      String?       // internal note by staff
+  ipHash    String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([type, createdAt])
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  summary     String
+  learn       String[]
+  duration    String?
+  fee         String?
+  eligibility String?
+  published   Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  batches     Batch[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum BatchStatus {
+  OPEN
+  FULL
+  CLOSED
+}
+
+model Batch {
+  id        String      @id @default(cuid())
+  course    Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  courseId  String
+  branch    String
+  startDate DateTime
+  seats     Int?
+  status    BatchStatus @default(OPEN)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([courseId, startDate])
+}
+
+model VerificationLog {
+  id         String   @id @default(cuid())
+  numberHash String
+  found      Boolean
+  ipHash     String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model AuditLog {
+  id        String     @id @default(cuid())
+  user      AdminUser? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId    String?
+  action    String
+  target    String?
+  detail    Json?
+  createdAt DateTime   @default(now())
+
+  @@index([createdAt])
+}

@@ -1,9 +1,6 @@
 import { Branches } from "@/components/home/Branches";
-import { Business } from "@/components/home/Business";
 import { Divisions } from "@/components/home/Divisions";
 import { Hero } from "@/components/home/Hero";
-import { School } from "@/components/home/School";
-import { Services } from "@/components/home/Services";
 import { VerifyBand } from "@/components/home/VerifyBand";
 import { branches } from "@/content/site";
 
@@ -41,10 +38,7 @@ export default function HomePage() {
       />
       <Hero />
       <Divisions />
-      <Services />
       <VerifyBand />
-      <School />
-      <Business />
       <Branches />
     </>
   );

@@ -53,7 +53,7 @@ export default function AboutPage() {
         </div>
       </section>
       <div className="pt-section" />
-      <CtaBand title="Visit a branch." text="Kozhikode (Calicut) and Thrissur." href="/branches" label="See branches" secondary={{ href: "/contact", label: "Contact" }} />
+      <CtaBand title="Visit a branch." text="Kozhikode (Calicut) and Thrissur." href="/contact" label="Contact and branches" />
     </>
   );
 }

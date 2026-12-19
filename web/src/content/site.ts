@@ -10,7 +10,6 @@
  */
 
 export type NavLink = { label: string; href: string; description?: string };
-export type NavGroup = { label: string; href: string; columns?: { heading: string; links: NavLink[] }[]; feature?: NavLink };
 
 export const LIVE_SITE_URL = "https://www.igcc.in";
 
@@ -222,46 +221,10 @@ export const branches: Branch[] = [
 /** GSTIN supplied by IGCC for the Kerala branches. */
 export const GSTIN_KERALA = "32AAIFI2282G1ZL";
 
-export const mainNav: NavGroup[] = [
-  {
-    label: "Laboratory",
-    href: "/laboratory",
-    columns: [
-      {
-        heading: "Certification",
-        links: services.certification.map((s) => ({ label: s.name, href: `/laboratory/${s.slug}` })),
-      },
-      {
-        heading: "Trade services",
-        links: services.trade.map((s) => ({ label: s.name, href: `/laboratory/${s.slug}` })),
-      },
-    ],
-    feature: {
-      label: "Verify your report",
-      href: "/verify",
-      description: "Check an IGCC report number against IGCC's records.",
-    },
-  },
-  {
-    label: "School of Gemology",
-    href: "/school",
-    columns: [
-      {
-        heading: "Study",
-        links: [
-          { label: "All courses", href: "/school/courses" },
-          { label: "Admissions", href: "/school/admissions" },
-          { label: "Internships and careers", href: "/school/careers" },
-        ],
-      },
-    ],
-    feature: {
-      label: "Admission enquiry",
-      href: "/school/admissions#enquire",
-      description: "Ask about upcoming batches, fees and eligibility.",
-    },
-  },
-  { label: "For business", href: "/business" },
+export const mainNav: NavLink[] = [
+  { label: "Laboratory", href: "/laboratory" },
+  { label: "School", href: "/school" },
+  { label: "Business", href: "/business" },
   { label: "Knowledge", href: "/knowledge" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -269,32 +232,26 @@ export const mainNav: NavGroup[] = [
 
 export const footerNav: { heading: string; links: NavLink[] }[] = [
   {
-    heading: "Laboratory",
+    heading: "Services",
     links: [
-      { label: "Diamond certification", href: "/laboratory/diamond-certification" },
-      { label: "Lab-grown identification", href: "/laboratory/lab-grown-diamond-identification" },
-      { label: "Gemstone certification", href: "/laboratory/gemstone-certification" },
-      { label: "Jewellery certification", href: "/laboratory/jewellery-certification" },
-      { label: "All services", href: "/laboratory" },
+      { label: "Laboratory", href: "/laboratory" },
+      { label: "Verify a report", href: "/verify" },
+      { label: "For business", href: "/business" },
     ],
   },
   {
-    heading: "School of Gemology",
+    heading: "Learn",
     links: [
-      { label: "Courses", href: "/school/courses" },
-      { label: "Admissions", href: "/school/admissions" },
-      { label: "Internships and careers", href: "/school/careers" },
+      { label: "School of Gemology", href: "/school" },
+      { label: "Admission enquiry", href: "/school#enquire" },
+      { label: "Knowledge", href: "/knowledge" },
     ],
   },
   {
     heading: "IGCC",
     links: [
-      { label: "Verify a report", href: "/verify" },
-      { label: "For business", href: "/business" },
-      { label: "Knowledge centre", href: "/knowledge" },
       { label: "About", href: "/about" },
-      { label: "Branches", href: "/branches" },
-      { label: "Contact", href: "/contact" },
+      { label: "Contact and branches", href: "/contact" },
     ],
   },
 ];
