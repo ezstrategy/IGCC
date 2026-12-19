@@ -30,7 +30,7 @@ export function Field({
     <div className={cn("flex flex-col gap-2", className)}>
       <label htmlFor={id} className="text-sm font-medium text-navy-950">
         {label}
-        {required ? <span className="text-navy-500"> *</span> : <span className="font-normal text-navy-500"> (optional)</span>}
+        {required ? <span className="text-navy-600"> *</span> : <span className="font-normal text-navy-600"> (optional)</span>}
       </label>
       {children}
       {error ? (

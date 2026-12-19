@@ -1,9 +1,9 @@
 // Creates the first admin user. Usage:
-//   ADMIN_EMAIL=you@igcc.in ADMIN_NAME="Your name" ADMIN_PASSWORD='a long passphrase' npm run create-admin
+//   ADMIN_EMAIL=you@igcc.in ADMIN_NAME="Your name" ADMIN_PASSWORD='a long passphrase' npm run create-admin (or in Docker: node dist/cli/create-admin.js)
 // The user must set up an authenticator app (2FA) at first sign-in before anything else works.
 import { PrismaPg } from "@prisma/adapter-pg";
 import argon2 from "argon2";
-import { PrismaClient } from "../src/generated/prisma/client";
+import { PrismaClient } from "../generated/prisma/client";
 
 async function main() {
   const email = process.env.ADMIN_EMAIL?.toLowerCase();

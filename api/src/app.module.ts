@@ -24,7 +24,7 @@ class HealthController {
 }
 
 @Module({
-  imports: [ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }])],
+  imports: [ThrottlerModule.forRoot({ throttlers: [{ ttl: 60_000, limit: 120 }], skipIf: () => process.env.NODE_ENV === "test" && process.env.THROTTLE_IN_TESTS !== "1" })],
   controllers: [HealthController, AuthController, EnquiriesController, AdminEnquiriesController, CoursesController, AdminCoursesController, VerifyController, AdminUsersController],
   providers: [
     { provide: CONFIG, useFactory: () => loadConfig() },

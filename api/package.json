@@ -10,7 +10,7 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate deploy",
     "seed": "node --env-file=.env --import tsx prisma/seed.ts",
-    "create-admin": "node --env-file=.env --import tsx scripts/create-admin.ts",
+    "create-admin": "node --env-file=.env --import tsx src/cli/create-admin.ts",
     "test": "vitest run",
     "lint": "tsc --noEmit -p tsconfig.json",
     "postinstall": "prisma generate"
@@ -32,7 +32,8 @@
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "prisma": "^7.10.1"
   },
   "devDependencies": {
     "@nestjs/testing": "^12.7.3",
@@ -43,11 +44,13 @@
     "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
-    "prisma": "^7.10.1",
     "supertest": "^7.3.2",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "unplugin-swc": "^2.0.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "effect": "^3.22.6"
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent } from "react";
 import { LIVE_SITE_URL } from "@/content/site";
 import { PUBLIC_API_URL } from "@/lib/api";
 import { Button } from "@/components/ui/Button";
@@ -29,14 +29,18 @@ type State =
   | { kind: "not-found"; number: string }
   | { kind: "error" };
 
-export function VerifyForm({ tone = "dark", className }: { tone?: "dark" | "light"; className?: string }) {
+export function VerifyForm({ tone = "dark", className, autoCheck }: { tone?: "dark" | "light"; className?: string; /** Read ?report= from the URL and check it on load. */ autoCheck?: boolean }) {
   const id = useId();
   const [value, setValue] = useState("");
   const [state, setState] = useState<State>({ kind: "idle" });
 
-  const onSubmit = async (e: FormEvent) => {
+  const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const number = value.trim();
+    void check(value);
+  };
+
+  const check = async (raw: string) => {
+    const number = raw.trim();
     if (!number) return setState({ kind: "invalid", message: "Enter the report number printed on your IGCC report." });
     if (!REPORT_PATTERN.test(number)) return setState({ kind: "invalid", message: "Report numbers use letters, numbers and hyphens only." });
     if (!VERIFY_API_ENABLED) return setState({ kind: "not-connected", number });
@@ -50,6 +54,21 @@ export function VerifyForm({ tone = "dark", className }: { tone?: "dark" | "ligh
       setState({ kind: "error" });
     }
   };
+
+  // Links from report QR codes, e.g. /verify?report=IG123 (old site: ?unique_id=IG123), check straight away.
+  useEffect(() => {
+    if (!autoCheck) return;
+    const t = setTimeout(() => {
+      const q = new URLSearchParams(window.location.search);
+      const n = q.get("report") ?? q.get("unique_id");
+      if (n) {
+        setValue(n);
+        void check(n);
+      }
+    }, 0);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const dark = tone === "dark";
   const errorId = `${id}-error`;

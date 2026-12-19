@@ -27,7 +27,7 @@ export default function VerifyPage() {
               Enter the number printed on your report to compare it with IGCC&apos;s records.
             </p>
             <div className="glass-dark mt-10 max-w-xl rounded-3xl p-5 sm:p-6">
-              <VerifyForm />
+              <VerifyForm autoCheck />
             </div>
           </div>
           <div className="hidden lg:col-span-5 lg:block">

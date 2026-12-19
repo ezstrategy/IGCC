@@ -1,0 +1,35 @@
+# HTTPS reverse proxy. Behind Cloudflare, set SSL mode to "Full (strict)".
+# For staging, replace the hostnames with staging.igcc.in, api-staging.igcc.in, admin-staging.igcc.in.
+{
+	email admin@igcc.in
+}
+
+igcc.in {
+	redir https://www.igcc.in{uri} permanent
+}
+
+www.igcc.in {
+	encode zstd gzip
+	reverse_proxy web:3000
+}
+
+admin.igcc.in {
+	encode zstd gzip
+	@root path /
+	rewrite @root /admin
+	reverse_proxy web:3000
+	header X-Robots-Tag "noindex, nofollow"
+}
+
+api.igcc.in {
+	encode zstd gzip
+	reverse_proxy api:4000
+}
+
+# Short entry points kept from the audit's architecture.
+verify.igcc.in {
+	redir https://www.igcc.in/verify{query} permanent
+}
+academy.igcc.in {
+	redir https://www.igcc.in/school permanent
+}

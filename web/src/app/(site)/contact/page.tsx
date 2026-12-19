@@ -21,7 +21,7 @@ export default function ContactPage() {
             <article key={b.city} className="flex flex-col rounded-3xl bg-navy-50 p-7 md:p-9">
               <h2 className="font-display text-display-4 text-navy-950">
                 {b.city}
-                {b.alias && <span className="ml-2 text-lg text-navy-500">({b.alias})</span>}
+                {b.alias && <span className="ml-2 text-lg text-navy-600">({b.alias})</span>}
               </h2>
               <BranchDetails branch={b} className="mt-4" />
               {b.phone && (

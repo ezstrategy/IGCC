@@ -1,0 +1,65 @@
+# IGCC 2.0 stack for a NEW server (staging first, then production).
+# It does not touch the current www.igcc.in server or its database.
+#   cp deploy/.env.example deploy/.env   # fill in secrets
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+#   docker compose -f deploy/docker-compose.yml exec api npx prisma migrate deploy
+#   docker compose -f deploy/docker-compose.yml exec api node -e "..."  # or: see CUTOVER.md for create-admin
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: igcc
+      POSTGRES_USER: igcc
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U igcc"], interval: 10s, retries: 5 }
+
+  api:
+    build: ../api
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://igcc:${POSTGRES_PASSWORD}@db:5432/igcc?schema=public
+      JWT_SECRET: ${JWT_SECRET:?}
+      HASH_SALT: ${HASH_SALT:?}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://www.igcc.in,https://admin.igcc.in}
+      COOKIE_DOMAIN: ${COOKIE_DOMAIN:-.igcc.in}
+      TURNSTILE_SECRET: ${TURNSTILE_SECRET:?}
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      ENQUIRY_NOTIFY: ${ENQUIRY_NOTIFY:-{}}
+      VERIFY_SOURCE: ${VERIFY_SOURCE:-none}
+      VERIFY_MYSQL_URL: ${VERIFY_MYSQL_URL:-}
+      VERIFY_SQL: ${VERIFY_SQL:-}
+      VERIFY_FIELDS: ${VERIFY_FIELDS:-{}}
+      VERIFY_NUMBER_COLUMN: ${VERIFY_NUMBER_COLUMN:-unique_id}
+      VERIFY_DATE_COLUMN: ${VERIFY_DATE_COLUMN:-}
+
+  web:
+    build:
+      context: ../web
+      args:
+        NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:-https://api.igcc.in}
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+        NEXT_PUBLIC_VERIFY_API_ENABLED: ${VERIFY_ENABLED:-false}
+        NEXT_PUBLIC_ALLOW_INDEXING: ${ALLOW_INDEXING:-false}
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:4000
+    depends_on: [api]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    depends_on: [web, api]
+
+volumes:
+  dbdata:
+  caddydata:

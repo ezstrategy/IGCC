@@ -67,3 +67,14 @@ Enquiry forms never claim to send: until `NEXT_PUBLIC_ENQUIRY_API_ENABLED=true`
 they say nothing was sent and show the branch phone numbers.
 Empty slots use `<MediaSlot>` with a brief for the photograph needed. Report verification never
 shows a simulated result.
+
+## Admin, API and tests (Phases 4 to 6)
+
+- `/admin` is the admin app (served at admin.igcc.in): enquiries, courses and
+  batches, users. It talks to the API in `../api` and needs `NEXT_PUBLIC_API_URL`.
+- Forms post to the API only when `NEXT_PUBLIC_ENQUIRY_API_ENABLED=true`;
+  verification asks the API only when `NEXT_PUBLIC_VERIFY_API_ENABLED=true`.
+- `node tests/e2e.mjs` checks every page on phone and desktop (overflow, axe
+  WCAG 2.2 AA, script errors), redirects, the enquiry flow and the admin.
+  `E2E_SKIP_API=1` checks the public pages only.
+- Deployment: see `../deploy/CUTOVER.md`.

@@ -42,7 +42,7 @@ export default async function ArticlePage({ params }: PageProps<"/knowledge/[slu
             ))}
           </div>
           <div className="mx-auto mt-16 max-w-2xl border-t border-line pt-8">
-            <p className="eyebrow text-navy-500">More to read</p>
+            <p className="eyebrow text-navy-600">More to read</p>
             <ul className="mt-4 space-y-3">
               {others.map((o) => (
                 <li key={o.slug}>

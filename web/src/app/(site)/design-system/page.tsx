@@ -182,7 +182,7 @@ export default function DesignSystemPage() {
           {[1, 2, 3, 4, 6, 8, 12, 16, 24, 32].map((n) => (
             <div key={n} className="text-center">
               <div className="bg-navy-900" style={{ width: n * 4, height: n * 4 }} />
-              <p className="mt-2 font-mono text-xs text-navy-500">{n * 4}</p>
+              <p className="mt-2 font-mono text-xs text-navy-600">{n * 4}</p>
             </div>
           ))}
         </div>
@@ -199,7 +199,7 @@ export default function DesignSystemPage() {
           ].map(([k, c]) => (
             <div key={k} className="text-center">
               <div className={`size-20 border border-navy-300 bg-navy-50 ${c}`} />
-              <p className="mt-2 font-mono text-xs text-navy-500">{k}</p>
+              <p className="mt-2 font-mono text-xs text-navy-600">{k}</p>
             </div>
           ))}
         </div>
