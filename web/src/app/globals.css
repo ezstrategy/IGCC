@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+/*
+ * IGCC 2.0 design tokens
+ * ---------------------------------------------------------------
+ * Brand colours (from the official IGCC brand assets):
+ *   navy-900  #0D3559  primary brand navy (logo colour)
+ *   navy-950  #071F36  deep navy for dark surfaces
+ *   navy-300  #B9CBDD  muted navy for secondary text on dark
+ *   ice-400   #ADECFE  ice blue accent (logo-lightblue colour)
+ *   ink       #0A0A0A  brand black
+ *   white     #FFFFFF
+ * Every other step is a tint or shade of navy or ice. No gold, no
+ * champagne, no bronze, no unrelated hues. See docs/DESIGN_SYSTEM.md.
+ */
+
+@theme {
+  /* Reset Tailwind's default palette so only brand colours exist. */
+  --color-*: initial;
+
+  --color-white: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-navy-50: #f4f7fa;
+  --color-navy-100: #e8eef4;
+  --color-navy-200: #d3dfea;
+  --color-navy-300: #b9cbdd;
+  --color-navy-400: #8ea9c3;
+  --color-navy-500: #5f82a4;
+  --color-navy-600: #3a6189;
+  --color-navy-700: #1f4a73;
+  --color-navy-800: #143e66;
+  --color-navy-900: #0d3559;
+  --color-navy-950: #071f36;
+
+  --color-ice-50: #f3fcff;
+  --color-ice-100: #e6f9ff;
+  --color-ice-200: #d2f5ff;
+  --color-ice-300: #c0f1fe;
+  --color-ice-400: #adecfe;
+  --color-ice-500: #7fd6f0;
+
+  /* Functional colours, kept inside the navy family. Errors use ink + an
+     outline treatment rather than introducing red into the brand. */
+  --color-line: #d3dfea;
+  --color-line-strong: #8ea9c3;
+  --color-muted: #4a6580;
+
+  /* Type */
+  --font-display: var(--font-newsreader), "Times New Roman", serif;
+  --font-sans: var(--font-inter-tight), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-display-1: clamp(3rem, 1.6rem + 5.2vw, 6.5rem);
+  --text-display-1--line-height: 0.98;
+  --text-display-1--letter-spacing: -0.025em;
+  --text-display-2: clamp(2.5rem, 1.6rem + 3.4vw, 4.75rem);
+  --text-display-2--line-height: 1.02;
+  --text-display-2--letter-spacing: -0.02em;
+  --text-display-3: clamp(2rem, 1.5rem + 1.9vw, 3.25rem);
+  --text-display-3--line-height: 1.06;
+  --text-display-3--letter-spacing: -0.015em;
+  --text-display-4: clamp(1.5rem, 1.25rem + 0.9vw, 2.125rem);
+  --text-display-4--line-height: 1.15;
+  --text-display-4--letter-spacing: -0.01em;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1;
+  --text-eyebrow--letter-spacing: 0.18em;
+
+  /* Breakpoints (Tailwind defaults made explicit, plus 3xl for wide screens) */
+  --breakpoint-sm: 40rem;   /* 640  large phones, landscape */
+  --breakpoint-md: 48rem;   /* 768  tablets portrait */
+  --breakpoint-lg: 64rem;   /* 1024 tablets landscape, small laptops */
+  --breakpoint-xl: 80rem;   /* 1280 laptops */
+  --breakpoint-2xl: 96rem;  /* 1536 desktops */
+
+  /* Spacing: Tailwind's 4px base (--spacing) plus layout tokens */
+  --spacing-gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3.5rem);
+  --spacing-section: clamp(4rem, 2.75rem + 4.5vw, 7.5rem);
+  --spacing-section-sm: clamp(3rem, 2.25rem + 3vw, 5rem);
+  --container-site: 86rem;  /* 1376px content width */
+  --container-prose: 40rem;
+
+  /* Radius: soft, generous corners. Small controls use md, panels and photos 2xl-3xl. */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-3xl: 36px;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --header-h: 4.5rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-ice-400);
+    color: var(--color-navy-950);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-navy-900);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-ice-400);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@utility hairline-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-navy-900) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-navy-900) 7%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Glass: frosted surfaces in the brand palette only (white, navy, ice). Used over
+   photographs and over the soft ice glows, never as decoration on flat white. */
+@utility glass {
+  background-color: color-mix(in srgb, var(--color-white) 68%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-white) 75%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-white) 90%, transparent),
+    0 24px 48px -28px rgb(7 31 54 / 0.35);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+@utility glass-dark {
+  background-color: color-mix(in srgb, var(--color-white) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-white) 16%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-white) 14%, transparent),
+    0 24px 48px -28px rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+@utility glass-navy {
+  background-color: color-mix(in srgb, var(--color-navy-950) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-white) 18%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* A soft ice glow placed behind glass so the frosting has something to refract. */
+@utility glow-ice {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-ice-400) 55%, transparent), transparent);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------
+ * Motion: slow, quiet movement that makes photographs feel alive.
+ * Reduced-motion users get the still frame (see the base layer).
+ * ------------------------------------------------------------- */
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes sheen {
+  0%, 55% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(320%) skewX(-18deg); }
+}
+@keyframes float-glow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+  50% { transform: translate3d(4%, -6%, 0) scale(1.12); opacity: 0.85; }
+}
+
+@utility animate-kenburns {
+  animation: kenburns 22s ease-out both alternate infinite;
+  will-change: transform;
+}
+@utility animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+@utility animate-float-glow {
+  animation: float-glow 12s ease-in-out infinite;
+}
+
+/* A soft light sweep across a dark panel, every few seconds. */
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 30%;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-white) 14%, transparent), transparent);
+    animation: sheen 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+/* Photo tiles: image eases in on hover. */
+@utility zoom-on-hover {
+  & img { transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  &:hover img, &:focus-within img { transform: scale(1.06); }
+}
+
+/* Entrance for hero text: rises and fades in, in order (set --d for the delay). */
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 28px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@utility animate-rise {
+  animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Cards lift a little under the pointer. */
+@utility lift {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  &:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgb(7 31 54 / 0.35); }
+}
