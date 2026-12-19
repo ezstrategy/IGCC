@@ -68,12 +68,17 @@ API (api/)
 
 ## Current www.igcc.in (until cutover)
 
-- [ ] APP_DEBUG off (IGCC is doing this).
-- [ ] Because debug pages can print the server's environment, rotate what was
-      in its `.env`: Laravel APP_KEY, the database password, mail password,
-      and the AWS S3 access key (a real key for bucket `igccimagebct` is also in
-      the local backup "igcc old backup"). Then remove the old key in AWS IAM.
-- [ ] Laravel admin (/login): strong unique passwords for every account.
+IGCC's decision (2026-12-19): no changes on the old server while it runs the
+business. APP_DEBUG was already turned off there. Everything else waits for
+the new server:
+
+- [ ] At cutover, give the new server fresh secrets of its own, never copied
+      from the old `.env`: database passwords, JWT_SECRET, HASH_SALT, mail
+      password, and a new AWS access key if S3 is still used.
+- [ ] Once the old site is switched off, delete its AWS S3 access key in IAM
+      (it was exposed while debug mode was on, and a copy sits in the local
+      "igcc old backup" folder), and change the old database and mail passwords.
+- [ ] Until then: strong unique passwords for every old admin (/login) account.
 
 ## SEO at launch
 
