@@ -32,7 +32,7 @@ export default async function ArticlePage({ params }: PageProps<"/knowledge/[slu
             <p className="mt-5 text-lead text-muted">{article.summary}</p>
             <Pending className="mt-5">review of this draft</Pending>
           </div>
-          <Photo src={article.image.src} alt={article.image.alt} ratio="21/9" preload className="mx-auto mt-10 max-w-5xl rounded-3xl" sizes="(min-width: 1024px) 64rem, 100vw" />
+          <Photo src={article.image.src} alt={article.image.alt} ratio="21/9" preload className="mx-auto mt-10 max-w-5xl" sizes="(min-width: 1024px) 64rem, 100vw" />
           <div className="mx-auto mt-12 max-w-2xl space-y-8">
             {article.body.map((b, i) => (
               <section key={i}>

@@ -25,14 +25,14 @@ export default function SchoolPage() {
         eyebrow="IGCC School of Gemology"
         title="Learn gemology next to a working laboratory."
         lead="A two-month diamond grading course taught in a working certification lab, with real stones and instruments. Jewellery design is coming soon."
-        image={{ src: "/images/school-class.webp", alt: "Instructor explaining diamond proportions to a class", position: "center 20%" }}
+        image={{ src: "/images/school-lab.webp", alt: "Gemologists at microscopes and grading screens in an IGCC laboratory", position: "30% center" }}
       >
-        <ButtonLink href="#enquire" arrow>
+        <ButtonLink href="#enquire" variant="inverse" arrow>
           Admission enquiry
         </ButtonLink>
       </PageHero>
 
-      <section className="bg-white pb-section">
+      <section className="bg-white py-section">
         <div className="container-site">
           <h2 className="font-display text-display-3 text-navy-950">Courses</h2>
           <div className="mt-8">
@@ -46,7 +46,7 @@ export default function SchoolPage() {
           <h2 className="font-display text-display-3 text-navy-950">How to join</h2>
           <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
-              <li key={s.title} className="rounded-3xl bg-white p-7">
+              <li key={s.title} className="lift rounded-3xl bg-white p-7">
                 <span className="flex size-9 items-center justify-center rounded-full bg-navy-900 text-sm font-medium text-white">{i + 1}</span>
                 <h3 className="mt-5 font-display text-2xl text-navy-950">{s.title}</h3>
                 <p className="mt-2 leading-relaxed text-navy-800">{s.text}</p>

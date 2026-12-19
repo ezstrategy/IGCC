@@ -33,7 +33,7 @@ const img = {
   parcels: { src: "/images/diamond-parcels.webp", alt: "Sorting a parcel of small diamonds on a navy tray" },
   microscope: { src: "/images/gemologist-microscope.webp", alt: "Gemologist at a microscope", position: "50% center" },
   dish: { src: "/images/diamond-lab.webp", alt: "A round brilliant diamond on a glass dish in an IGCC laboratory" },
-  dishWide: { src: "/images/diamond-lab-wide.webp", alt: "A round brilliant diamond on a glass dish in an IGCC laboratory, under the IGCC logo", position: "center top" },
+  dishWide: { src: "/images/diamond-lab-wide.webp", alt: "A round brilliant diamond on a glass dish in an IGCC laboratory", position: "center" },
 } as const;
 
 export const services: { certification: readonly Service[]; trade: readonly Service[] } = {

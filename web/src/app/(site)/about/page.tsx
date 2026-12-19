@@ -21,9 +21,9 @@ export default function AboutPage() {
         eyebrow="About IGCC"
         title="A laboratory and a school, under one name."
         lead={`The International Gemological Certification Centre certifies diamonds, gemstones and jewellery, and teaches gemology. It works from ${branches.map((b) => b.city).join(" and ")}, Kerala.`}
-        image={{ src: "/images/lab-team.webp", alt: "Gemologists at work in an IGCC laboratory", position: "100% center" }}
+        image={{ src: "/images/lab-team.webp", alt: "Gemologists at work in an IGCC laboratory", position: "100% 20%" }}
       />
-      <section className="bg-white pb-section">
+      <section className="bg-white py-section">
         <div className="container-site grid gap-4 md:grid-cols-2">
           <Link href="/laboratory" className="on-dark group relative overflow-hidden rounded-3xl bg-navy-900 p-8 text-white md:p-10">
             <div aria-hidden="true" className="glow-ice absolute -right-16 -bottom-16 size-64 opacity-25" />
@@ -48,7 +48,7 @@ export default function AboutPage() {
             <Pending className="mt-6">founding year and story, leadership, memberships or accreditations, laboratory equipment</Pending>
           </Reveal>
           <Reveal delay={0.06} className="lg:col-span-6">
-            <Photo src="/images/gemologist-microscope.webp" alt="Gemologist at a microscope" ratio="4/3" position="50% center" className="rounded-3xl" />
+            <Photo src="/images/gemologist-microscope.webp" alt="Gemologist at a microscope" ratio="4/3" position="50% center" />
           </Reveal>
         </div>
       </section>

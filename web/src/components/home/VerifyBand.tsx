@@ -22,7 +22,7 @@ export function VerifyBand() {
           </div>
         </Reveal>
         <Reveal delay={0.1} className="hidden lg:col-span-5 lg:col-start-8 lg:block">
-          <Photo src="/images/diamond-lab.webp" alt="A round brilliant diamond on a glass dish in an IGCC laboratory" ratio="1/1" sizes="40vw" className="rounded-3xl ring-1 ring-white/10" />
+          <Photo src="/images/diamond-lab.webp" alt="A round brilliant diamond on a glass dish in an IGCC laboratory" ratio="1/1" sizes="40vw" className="ring-1 ring-white/10" imgClassName="animate-kenburns" />
         </Reveal>
       </div>
     </section>

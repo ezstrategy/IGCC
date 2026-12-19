@@ -1,6 +1,8 @@
 import { Branches } from "@/components/home/Branches";
 import { Divisions } from "@/components/home/Divisions";
 import { Hero } from "@/components/home/Hero";
+import { Marquee } from "@/components/home/Marquee";
+import { Gallery } from "@/components/home/Gallery";
 import { VerifyBand } from "@/components/home/VerifyBand";
 import { branches } from "@/content/site";
 
@@ -37,7 +39,9 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
       />
       <Hero />
+      <Marquee />
       <Divisions />
+      <Gallery />
       <VerifyBand />
       <Branches />
     </>

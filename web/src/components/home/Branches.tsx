@@ -23,7 +23,7 @@ export function Branches() {
           </ButtonLink>
         </Reveal>
         <Reveal className="mt-12">
-          <Photo src="/images/branches-map.webp" alt="Map of India marking IGCC locations in Calicut, Thrissur and Mumbai" ratio="2/1" position="0% top" sizes="(min-width: 1376px) 1376px, 100vw" className="aspect-[4/3]! rounded-3xl md:aspect-[2/1]!" />
+          <Photo src="/images/branches-map.webp" alt="Map of India marking IGCC locations in Calicut, Thrissur and Mumbai" ratio="2/1" position="0% top" sizes="(min-width: 1376px) 1376px, 100vw" className="aspect-[4/3]! md:aspect-[2/1]!" />
           <p className="mt-3 text-sm text-muted">Mumbai is planned and not open yet.</p>
         </Reveal>
         <div className="mt-8 grid gap-4 md:grid-cols-2">

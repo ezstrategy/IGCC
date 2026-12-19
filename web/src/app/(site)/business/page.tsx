@@ -19,7 +19,7 @@ export default function BusinessPage() {
         lead="For manufacturers, retailers and diamond traders: certification, screening, sorting and inscription."
         image={{ src: "/images/diamond-parcels.webp", alt: "Sorting a parcel of small diamonds on a navy tray" }}
       />
-      <section className="bg-white pb-section">
+      <section className="bg-white py-section">
         <div className="container-site">
           <h2 className="font-display text-display-3 text-navy-950">Trade services</h2>
           <div className="mt-8">

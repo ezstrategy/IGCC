@@ -17,6 +17,7 @@ export function Photo({
   className,
   preload,
   position = "center",
+  imgClassName,
 }: {
   src: string;
   alt: string;
@@ -26,10 +27,12 @@ export function Photo({
   preload?: boolean;
   /** CSS object-position, to keep faces in frame. */
   position?: string;
+  /** Extra classes for the image itself, e.g. animate-kenburns. */
+  imgClassName?: string;
 }) {
   return (
-    <figure className={cn("relative isolate overflow-hidden rounded-2xl bg-navy-900", className)} style={{ aspectRatio: ratio }}>
-      <Image src={src} alt={alt} fill sizes={sizes} preload={preload} className="object-cover" style={{ objectPosition: position }} />
+    <figure className={cn("relative isolate overflow-hidden bg-navy-900", className)} style={{ aspectRatio: ratio }}>
+      <Image src={src} alt={alt} fill sizes={sizes} preload={preload} className={cn("object-cover", imgClassName)} style={{ objectPosition: position }} />
     </figure>
   );
 }

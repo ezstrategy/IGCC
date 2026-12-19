@@ -35,7 +35,7 @@ export default function ContactPage() {
           ))}
         </div>
         <div className="container-site mt-4">
-          <Photo src="/images/branches-map.webp" alt="Map of India marking IGCC locations in Calicut, Thrissur and Mumbai" ratio="2/1" position="0% top" sizes="(min-width: 1376px) 1376px, 100vw" className="aspect-[4/3]! rounded-3xl md:aspect-[2/1]!" />
+          <Photo src="/images/branches-map.webp" alt="Map of India marking IGCC locations in Calicut, Thrissur and Mumbai" ratio="2/1" position="0% top" sizes="(min-width: 1376px) 1376px, 100vw" className="aspect-[4/3]! md:aspect-[2/1]!" />
           <p className="mt-3 text-sm text-muted">Mumbai is planned and not open yet.</p>
         </div>
       </section>

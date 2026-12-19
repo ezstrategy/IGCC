@@ -80,7 +80,7 @@ Radius tokens: `xs` 4px, `sm` 8px, `md` 12px, `lg` 16px, `xl` 20px, `2xl` 28px, 
 
 - Buttons and the verify input are pills (`rounded-full`).
 - Form fields and content notes use `rounded-md`.
-- Photos default to `rounded-2xl`; large feature photos and panels use `rounded-3xl`.
+- Photos have square corners (IGCC, 2026-12-19: rounded photos did not suit). Photos run full-bleed in heroes and division panels, and sit in a tight square mosaic (`home/Gallery.tsx`). Panels and cards keep `rounded-3xl`.
 
 Glass utilities, in brand colours only:
 
@@ -96,6 +96,7 @@ Glass must keep text at WCAG AA contrast: put navy text on `glass`, and white te
 - Skip link, landmarks, one `h1` per page, labelled sections.
 - Visible focus: navy ring on light, ice ring on dark.
 - Touch targets at least 44px.
+- Motion (IGCC asked for a livelier feel, 2026-12-19): hero text rises in order (`animate-rise` with `--d`), hero photos drift slowly (`animate-kenburns`, scale 1 to 1.06, so logos near an edge stay whole), a slow ribbon of services (`home/Marquee.tsx`), a soft light sweep on hero glass cards (`sheen`), photos ease in on hover (`zoom-on-hover`), cards lift on hover (`lift`), grids fade up in a stagger (`Reveal`).
 - All animation disabled by `prefers-reduced-motion`.
 
 ## Content rules

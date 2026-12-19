@@ -45,22 +45,58 @@ export function PageHero({
   image?: { src: string; alt: string; position?: string };
   children?: ReactNode;
 }) {
+  const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
+  if (image) {
+    return (
+      <section className="on-dark relative isolate overflow-hidden bg-navy-950 text-white">
+        <Photo src={image.src} alt={image.alt} position={image.position} ratio="auto" preload sizes="100vw" className="absolute! inset-0 -z-10" imgClassName="animate-kenburns opacity-85" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(7_31_54/0.95)_0%,rgb(7_31_54/0.78)_45%,rgb(7_31_54/0.2)_100%)]" />
+        <div aria-hidden="true" className="glow-ice animate-float-glow absolute top-1/3 left-1/3 -z-10 size-96 opacity-30" />
+        <div className="container-site flex min-h-[min(70svh,40rem)] flex-col justify-between pt-8 pb-14 md:pt-10 lg:pb-20">
+          <Breadcrumbs items={crumbs} dark />
+          <div className="mt-16 max-w-3xl">
+            <div className="animate-rise" style={d(0)}>
+              <Eyebrow tone="ice">{eyebrow}</Eyebrow>
+            </div>
+            <h1 className="mt-6 animate-rise font-display text-display-2" style={d(120)}>
+              {title}
+            </h1>
+            {lead && (
+              <p className="mt-6 max-w-xl animate-rise text-lead text-navy-200" style={d(260)}>
+                {lead}
+              </p>
+            )}
+            {children && (
+              <div className="mt-8 animate-rise" style={d(380)}>
+                {children}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="relative overflow-hidden bg-white">
-      <div aria-hidden="true" className="glow-ice absolute -top-24 right-[10%] size-80 opacity-40" />
-      <div className={cn("container-site relative grid items-center gap-10 pt-8 pb-14 md:pt-10 lg:pb-16", image && "lg:grid-cols-12")}>
-        <div className={image ? "lg:col-span-7" : "max-w-3xl"}>
+      <div aria-hidden="true" className="glow-ice animate-float-glow absolute -top-24 right-[10%] size-80 opacity-40" />
+      <div className="container-site relative pt-8 pb-14 md:pt-10 lg:pb-16">
+        <div className="max-w-3xl">
           <Breadcrumbs items={crumbs} />
-          <Eyebrow className="mt-10">{eyebrow}</Eyebrow>
-          <h1 className="mt-6 font-display text-display-2 text-navy-950">{title}</h1>
-          {lead && <p className="mt-6 max-w-xl text-lead text-muted">{lead}</p>}
-          {children && <div className="mt-8">{children}</div>}
+          <Eyebrow className="mt-10 animate-rise">{eyebrow}</Eyebrow>
+          <h1 className="mt-6 animate-rise font-display text-display-2 text-navy-950" style={d(120)}>
+            {title}
+          </h1>
+          {lead && (
+            <p className="mt-6 max-w-xl animate-rise text-lead text-muted" style={d(240)}>
+              {lead}
+            </p>
+          )}
+          {children && (
+            <div className="mt-8 animate-rise" style={d(340)}>
+              {children}
+            </div>
+          )}
         </div>
-        {image && (
-          <div className="lg:col-span-5">
-            <Photo src={image.src} alt={image.alt} position={image.position} ratio="16/10" preload className="rounded-3xl lg:aspect-[4/3]!" sizes="(min-width: 1024px) 40vw, 100vw" />
-          </div>
-        )}
       </div>
     </section>
   );

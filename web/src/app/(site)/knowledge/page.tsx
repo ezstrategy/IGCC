@@ -19,8 +19,8 @@ export default function KnowledgePage() {
       <section className="bg-white pb-section">
         <div className="container-site grid gap-6 md:grid-cols-3">
           {articles.map((a) => (
-            <Link key={a.slug} href={`/knowledge/${a.slug}`} className="group">
-              <Photo src={a.image.src} alt={a.image.alt} ratio="4/3" sizes="(min-width: 768px) 33vw, 100vw" className="rounded-3xl" />
+            <Link key={a.slug} href={`/knowledge/${a.slug}`} className="group zoom-on-hover">
+              <Photo src={a.image.src} alt={a.image.alt} ratio="4/3" sizes="(min-width: 768px) 33vw, 100vw" />
               <h2 className="mt-5 font-display text-2xl text-navy-950 transition-colors group-hover:text-navy-600">{a.title}</h2>
               <p className="mt-2 text-muted">{a.summary}</p>
             </Link>
