@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Branches } from "@/components/home/Branches";
 import { Divisions } from "@/components/home/Divisions";
 import { Hero } from "@/components/home/Hero";
@@ -5,6 +6,8 @@ import { Marquee } from "@/components/home/Marquee";
 import { Gallery } from "@/components/home/Gallery";
 import { VerifyBand } from "@/components/home/VerifyBand";
 import { branches } from "@/content/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const organizationJsonLd = {
   "@context": "https://schema.org",

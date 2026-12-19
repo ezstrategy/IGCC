@@ -6,6 +6,7 @@ import { ServiceGrid } from "@/components/page/ServiceGrid";
 import { CtaBand } from "@/components/page/CtaBand";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/laboratory" },
   title: "Laboratory",
   description: "Diamond, laboratory-grown diamond, gemstone and jewellery certification and trade services at IGCC in Kozhikode and Thrissur.",
 };

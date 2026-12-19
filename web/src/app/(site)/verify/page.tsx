@@ -6,6 +6,7 @@ import { FacetDiagram } from "@/components/home/FacetDiagram";
 import { VerifyForm } from "@/components/home/VerifyForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/verify" },
   title: "Verify a report",
   description: "Check an IGCC report number against IGCC's records.",
 };

@@ -5,6 +5,7 @@ import { ServiceGrid } from "@/components/page/ServiceGrid";
 import { EnquiryForm } from "@/components/page/EnquiryForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/business" },
   title: "For business",
   description: "Certification, screening, sorting and inscription for jewellery manufacturers, retailers and diamond traders.",
 };

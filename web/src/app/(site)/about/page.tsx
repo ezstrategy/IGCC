@@ -9,6 +9,7 @@ import { PageHero } from "@/components/page/PageHero";
 import { CtaBand } from "@/components/page/CtaBand";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About IGCC",
   description: "International Gemological Certification Centre: a gemological laboratory and School of Gemology in Kozhikode and Thrissur, Kerala.",
 };

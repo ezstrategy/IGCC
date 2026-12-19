@@ -6,6 +6,7 @@ import { EnquiryForm } from "@/components/page/EnquiryForm";
 import { CourseList } from "@/components/page/CourseList";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/school" },
   title: "School of Gemology",
   description: "The Professional Diamond Grading Course at IGCC Calicut: 2 months, ₹30,000, next batch 11 January 2027. Jewellery design coming soon.",
 };
