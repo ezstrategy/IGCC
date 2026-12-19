@@ -7,7 +7,8 @@ to switch back to until the new site passes acceptance.
 
 ## 0. Before anything (IGCC)
 
-- [ ] Turn off `APP_DEBUG` on the current server (Phase 1 audit, critical).
+- [ ] Turn off `APP_DEBUG` on the current server (Phase 1 audit, critical), and
+      work through deploy/SECURITY.md (server, Cloudflare, email DNS, SEO).
 - [ ] Share the current site's source and database schema (read-only), so the
       verification query can be written. Known so far: report QR codes open
       `igcc.in/certificate/{report number}` (the new site redirects these to
