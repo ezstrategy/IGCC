@@ -1,6 +1,8 @@
 import { Controller, Get, Module } from "@nestjs/common";
 import { APP_FILTER, APP_GUARD } from "@nestjs/core";
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
+import type { Request } from "express";
+import { clientIp } from "./common/util";
 import { CONFIG, loadConfig } from "./config";
 import { PrismaService } from "./prisma.service";
 import { AuditService } from "./common/audit.service";
@@ -23,6 +25,13 @@ class HealthController {
   }
 }
 
+/** Rate limits per visitor, not per Cloudflare edge server (see clientIp). */
+class IpThrottlerGuard extends ThrottlerGuard {
+  protected override getTracker(req: Record<string, unknown>): Promise<string> {
+    return Promise.resolve(clientIp(req as unknown as Request));
+  }
+}
+
 @Module({
   imports: [ThrottlerModule.forRoot({ throttlers: [{ ttl: 60_000, limit: 120 }], skipIf: () => process.env.NODE_ENV === "test" && process.env.THROTTLE_IN_TESTS !== "1" })],
   controllers: [HealthController, AuthController, EnquiriesController, AdminEnquiriesController, CoursesController, AdminCoursesController, VerifyController, AdminUsersController],
@@ -36,7 +45,7 @@ class HealthController {
     AdminGuard,
     EnquiriesService,
     VerifyService,
-    { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_GUARD, useClass: IpThrottlerGuard },
     { provide: APP_FILTER, useClass: ErrorFilter },
   ],
 })

@@ -22,11 +22,13 @@ export const CurrentUser = createParamDecorator((_: unknown, ctx: ExecutionConte
 export class AdminGuard implements CanActivate {
   constructor(private readonly auth: AuthService, private readonly reflector: Reflector) {}
 
-  canActivate(ctx: ExecutionContext): boolean {
+  async canActivate(ctx: ExecutionContext): Promise<boolean> {
     const req = ctx.switchToHttp().getRequest<Request & { session?: Session }>();
     const token = req.cookies?.[SESSION_COOKIE];
     if (!token) throw new UnauthorizedException({ error: "not_signed_in" });
-    const session = this.auth.verifyToken(token);
+    // Re-read the account on every request, so deactivating a user, changing their role or
+    // resetting their 2FA takes effect at once instead of when the 8-hour session ends.
+    const session = await this.auth.currentSession(this.auth.verifyToken(token));
     if (req.method !== "GET" && req.headers["x-igcc-admin"] !== "1") throw new ForbiddenException({ error: "missing_header" });
     const allowSetup = this.reflector.getAllAndOverride<boolean>(ALLOW_SETUP, [ctx.getHandler(), ctx.getClass()]);
     if (session.setup && !allowSetup) throw new ForbiddenException({ error: "2fa_setup_required" });
