@@ -7,6 +7,7 @@ import { PageHero } from "@/components/page/PageHero";
 import { EnquiryForm } from "@/components/page/EnquiryForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact and branches",
   description: "Contact IGCC in Kozhikode (Calicut) or Thrissur, Kerala.",
 };

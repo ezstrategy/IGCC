@@ -13,13 +13,16 @@ import type { Session } from "../auth/auth.service";
 
 export const BRANCHES = ["Kozhikode", "Thrissur"] as const;
 
+// No control characters (line breaks included) in single-line fields: they end up in email subjects and the admin list.
+const singleLine = /^[^\p{Cc}]*$/u;
+
 export const enquirySchema = z.object({
   type: z.enum(["GENERAL", "ADMISSION", "BUSINESS"]),
-  name: z.string().trim().min(1).max(120),
+  name: z.string().trim().min(1).max(120).regex(singleLine),
   phone: z.string().trim().regex(/^\+?[0-9 ()-]{7,20}$/),
   email: z.union([z.string().trim().email().max(200), z.literal("")]).optional(),
   branch: z.enum(BRANCHES),
-  topic: z.string().trim().max(120).optional(),
+  topic: z.string().trim().max(120).regex(singleLine).optional(),
   message: z.string().trim().max(2000).optional(),
   consent: z.literal(true),
   turnstileToken: z.string().max(4000).optional(),

@@ -14,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/knowledge/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const a = articles.find((x) => x.slug === slug);
-  return a ? { title: a.title, description: a.summary } : {};
+  return a ? { title: a.title, description: a.summary, alternates: { canonical: `/knowledge/${a.slug}` }, openGraph: { type: "article", title: a.title, description: a.summary } } : {};
 }
 
 export default async function ArticlePage({ params }: PageProps<"/knowledge/[slug]">) {

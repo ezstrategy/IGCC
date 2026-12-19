@@ -6,6 +6,7 @@ import { Pending } from "@/components/ui/Pending";
 import { PageHero } from "@/components/page/PageHero";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/knowledge" },
   title: "Knowledge centre",
   description: "Plain guides to diamonds, gemstones and jewellery from IGCC.",
 };

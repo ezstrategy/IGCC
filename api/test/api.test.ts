@@ -139,3 +139,42 @@ describe("verification", () => {
     await http().get("/verify/bad%20number!").expect(400);
   });
 });
+
+describe("security hardening", () => {
+  it("refuses a code that was already used", async () => {
+    await makeUser("replay@igcc.in", "ADMIN", SECRET);
+    const code = generateSync({ secret: SECRET });
+    expect((await signIn("replay@igcc.in", code)).res.status).toBe(200);
+    expect((await signIn("replay@igcc.in", code)).res.status).toBe(401);
+  });
+
+  it("ends a session at once when the account is deactivated or its role changes", async () => {
+    const u = await makeUser("gone@igcc.in", "ADMIN", SECRET);
+    const { cookie } = await signIn("gone@igcc.in", generateSync({ secret: SECRET }));
+    await http().get("/admin/users").set("Cookie", cookie).expect(200);
+    await prisma.adminUser.update({ where: { id: u.id }, data: { role: "STAFF" } });
+    await http().get("/admin/users").set("Cookie", cookie).expect(403);
+    await prisma.adminUser.update({ where: { id: u.id }, data: { active: false } });
+    await http().get("/admin/enquiries").set("Cookie", cookie).expect(401);
+  });
+
+  it("ends a full session when its 2FA is reset", async () => {
+    const u = await makeUser("reset@igcc.in", "ADMIN", SECRET);
+    const { cookie } = await signIn("reset@igcc.in", generateSync({ secret: SECRET }));
+    await prisma.adminUser.update({ where: { id: u.id }, data: { totpEnabled: false, totpSecret: null } });
+    await http().get("/admin/enquiries").set("Cookie", cookie).expect(401);
+  });
+
+  it("rejects line breaks in single-line enquiry fields", async () => {
+    await http().post("/enquiries").send({ ...enquiry, name: "Asha\r\nBcc: x@example.com" }).expect(400);
+    await http().post("/enquiries").send({ ...enquiry, topic: "a\nb" }).expect(400);
+    expect(await prisma.enquiry.count()).toBe(0);
+  });
+
+  it("hashes the IP that Caddy passes on, not one the visitor sends", async () => {
+    const a = await http().post("/enquiries").set("X-Real-IP", "203.0.113.7").set("CF-Connecting-IP", "198.51.100.1").send(enquiry).expect(201);
+    const b = await http().post("/enquiries").set("X-Real-IP", "203.0.113.7").set("CF-Connecting-IP", "198.51.100.2").send(enquiry).expect(201);
+    const [ra, rb] = await Promise.all([a, b].map((r) => prisma.enquiry.findUniqueOrThrow({ where: { id: r.body.id } })));
+    expect(ra.ipHash).toBe(rb.ipHash);
+  });
+});

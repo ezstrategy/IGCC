@@ -38,6 +38,8 @@ export const metadata: Metadata = {
     siteName: "IGCC",
     locale: "en_IN",
   },
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false, email: false, address: false },
   // Staging and review builds must never be indexed.
   robots: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true" ? undefined : { index: false, follow: false },
 };

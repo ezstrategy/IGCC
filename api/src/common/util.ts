@@ -20,6 +20,13 @@ export function hashValue(salt: string, value: string) {
   return createHmac("sha256", salt).update(value).digest("hex").slice(0, 32);
 }
 
-export function clientIp(req: Request) {
-  return (req.headers["cf-connecting-ip"] as string) || req.ip || "";
+/**
+ * The visitor's IP. In production the API is only reachable through Caddy, which works out
+ * the real address from Cloudflare's CF-Connecting-IP (trusted only from Cloudflare's own
+ * ranges, see deploy/Caddyfile) and passes it on as X-Real-IP. Any X-Real-IP or
+ * CF-Connecting-IP sent by the visitor is overwritten there, so it cannot be spoofed.
+ */
+export function clientIp(req: Pick<Request, "headers" | "ip">) {
+  const real = req.headers["x-real-ip"];
+  return (typeof real === "string" && real.trim()) || req.ip || "";
 }

@@ -39,7 +39,7 @@ export class AuthService {
     if (user.lockedUntil && user.lockedUntil > new Date()) throw new ForbiddenException({ error: "locked", until: user.lockedUntil });
 
     const passwordOk = await argon2.verify(user.passwordHash, password);
-    const codeOk = !user.totpEnabled || (!!code && !!user.totpSecret && this.checkCode(user.totpSecret, code));
+    const codeOk = !user.totpEnabled || (!!code && !!user.totpSecret && this.checkCode(user.totpSecret, code, user.id));
     if (!passwordOk || !codeOk) {
       const failed = user.failedLogins + 1;
       await this.prisma.adminUser.update({
@@ -68,9 +68,28 @@ export class AuthService {
     }
   }
 
-  checkCode(secret: string, code: string) {
+  /** The session as the database says it is now; throws if the account was deactivated or its 2FA was reset. */
+  async currentSession(s: Session): Promise<Session> {
+    const user = await this.prisma.adminUser.findUnique({ where: { id: s.sub }, select: { active: true, role: true, email: true, totpEnabled: true } });
+    if (!user || !user.active) throw new UnauthorizedException({ error: "session_expired" });
+    // A full session issued before 2FA was reset must not keep working without it.
+    if (!s.setup && !user.totpEnabled) throw new UnauthorizedException({ error: "session_expired" });
+    return { sub: s.sub, role: user.role, email: user.email, setup: !user.totpEnabled };
+  }
+
+  /** Codes already accepted, so a code seen by someone else cannot be replayed within its time window. */
+  private readonly usedCodes = new Map<string, number>();
+
+  checkCode(secret: string, code: string, userId: string) {
+    const token = code.replace(/\s/g, "");
+    const key = `${userId}:${token}`;
+    const now = Date.now();
+    for (const [k, expires] of this.usedCodes) if (expires < now) this.usedCodes.delete(k);
+    if (this.usedCodes.has(key)) return false;
     try {
-      return verifySync({ secret, token: code.replace(/\s/g, ""), epochTolerance: 30 }).valid;
+      const ok = verifySync({ secret, token, epochTolerance: 30 }).valid;
+      if (ok) this.usedCodes.set(key, now + 2 * 60_000);
+      return ok;
     } catch {
       return false;
     }
@@ -87,7 +106,7 @@ export class AuthService {
 
   async enableTwoFactor(userId: string, code: string) {
     const user = await this.prisma.adminUser.findUniqueOrThrow({ where: { id: userId } });
-    if (!user.totpSecret || !this.checkCode(user.totpSecret, code)) throw new UnauthorizedException({ error: "invalid_code" });
+    if (!user.totpSecret || !this.checkCode(user.totpSecret, code, user.id)) throw new UnauthorizedException({ error: "invalid_code" });
     await this.prisma.adminUser.update({ where: { id: userId }, data: { totpEnabled: true } });
     await this.audit.record(userId, "2fa.enabled");
     return this.sign({ sub: user.id, role: user.role, email: user.email, setup: false });

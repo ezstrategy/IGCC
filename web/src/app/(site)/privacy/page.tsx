@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Pending } from "@/components/ui/Pending";
 import { PageHero } from "@/components/page/PageHero";
 
-export const metadata: Metadata = { title: "Privacy policy" };
+export const metadata: Metadata = { alternates: { canonical: "/privacy" }, title: "Privacy policy" };
 
 export default function Page() {
   return (

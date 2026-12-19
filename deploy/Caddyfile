@@ -2,6 +2,18 @@
 # For staging, replace the hostnames with staging.igcc.in, api-staging.igcc.in, admin-staging.igcc.in.
 {
 	email admin@igcc.in
+	servers {
+		# Only Cloudflare may tell us the visitor's IP (CF-Connecting-IP). Without this every
+		# visitor would look like a Cloudflare edge server, and rate limits would be shared
+		# by everyone. Ranges from https://www.cloudflare.com/ips/ (check them yearly).
+		trusted_proxies static 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
+(common) {
+	encode zstd gzip
+	header -Server
 }
 
 igcc.in {
@@ -9,12 +21,12 @@ igcc.in {
 }
 
 www.igcc.in {
-	encode zstd gzip
+	import common
 	reverse_proxy web:3000
 }
 
 admin.igcc.in {
-	encode zstd gzip
+	import common
 	@root path /
 	rewrite @root /admin
 	reverse_proxy web:3000
@@ -22,8 +34,12 @@ admin.igcc.in {
 }
 
 api.igcc.in {
-	encode zstd gzip
-	reverse_proxy api:4000
+	import common
+	header X-Robots-Tag "noindex, nofollow"
+	# The API reads the visitor's IP only from X-Real-IP (see api/src/common/util.ts).
+	reverse_proxy api:4000 {
+		header_up X-Real-IP {client_ip}
+	}
 }
 
 # Short entry points kept from the audit's architecture.
