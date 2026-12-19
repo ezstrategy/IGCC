@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { programmes } from "@/content/site";
+import { programmes, ADMISSIONS_WHATSAPP } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHero } from "@/components/page/PageHero";
 import { EnquiryForm } from "@/components/page/EnquiryForm";
@@ -7,13 +7,14 @@ import { CourseList } from "@/components/page/CourseList";
 
 export const metadata: Metadata = {
   title: "School of Gemology",
-  description: "Diamond grading, gemology and jewellery design courses at the IGCC School of Gemology, with practical laboratory training.",
+  description: "The Professional Diamond Grading Course at IGCC Calicut: 2 months, ₹30,000, next batch 11 January 2027. Jewellery design coming soon.",
 };
 
 const steps = [
-  { title: "Choose a course", text: "Pick a programme below, or ask us to help you decide." },
-  { title: "Send an enquiry", text: "Use the form, or call your nearest branch." },
-  { title: "Join a batch", text: "We confirm the batch, the fee and what to bring." },
+  { title: "Enquire", text: "Message us on WhatsApp or send the form below." },
+  { title: "Register", text: "Register with your details, a photo and ID." },
+  { title: "Pay the admission fee", text: "Pay ₹5,000 by UPI or at the office. It is part of the course fee." },
+  { title: "Join the batch", text: "Start classes and pay the balance as agreed with the office." },
 ];
 
 export default function SchoolPage() {
@@ -23,7 +24,7 @@ export default function SchoolPage() {
         crumbs={[{ label: "School of Gemology" }]}
         eyebrow="IGCC School of Gemology"
         title="Learn gemology next to a working laboratory."
-        lead="Courses in diamond grading, gemology and jewellery design, with practical training, internships and career support."
+        lead="A two-month diamond grading course taught in a working certification lab, with real stones and instruments. Jewellery design is coming soon."
         image={{ src: "/images/school-class.webp", alt: "Instructor explaining diamond proportions to a class", position: "center 20%" }}
       >
         <ButtonLink href="#enquire" arrow>
@@ -43,7 +44,7 @@ export default function SchoolPage() {
       <section className="bg-ice-50 py-section">
         <div className="container-site">
           <h2 className="font-display text-display-3 text-navy-950">How to join</h2>
-          <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
               <li key={s.title} className="rounded-3xl bg-white p-7">
                 <span className="flex size-9 items-center justify-center rounded-full bg-navy-900 text-sm font-medium text-white">{i + 1}</span>
@@ -60,6 +61,13 @@ export default function SchoolPage() {
           <div className="lg:col-span-4">
             <h2 className="font-display text-display-3 text-navy-950">Admission enquiry</h2>
             <p className="mt-4 text-muted">Tell us which course interests you. The branch you choose will reply.</p>
+            <p className="mt-4 text-muted">
+              Or message us on WhatsApp at{" "}
+              <a href={ADMISSIONS_WHATSAPP.href} className="font-medium text-navy-900 underline underline-offset-4">
+                {ADMISSIONS_WHATSAPP.display}
+              </a>
+              .
+            </p>
           </div>
           <div className="lg:col-span-8">
             <EnquiryForm type="ADMISSION" topic="Admission" topics={programmes.map((p) => p.name)} solid />

@@ -1,7 +1,9 @@
 import { cacheLife } from "next/cache";
-import { fetchCourses } from "@/lib/api";
+import { fetchCourses, type ApiCourse } from "@/lib/api";
+import type { Programme } from "@/content/site";
 
-type Fallback = readonly { slug: string; name: string; summary: string; learn: readonly string[] }[];
+type Fallback = readonly Programme[];
+type View = Programme & { batches: ApiCourse["batches"] };
 
 async function loadCourses() {
   "use cache";
@@ -18,19 +20,34 @@ const dateFmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long"
  */
 export async function CourseList({ fallback }: { fallback: Fallback }) {
   const api = await loadCourses();
-  const courses = api ?? fallback.map((c) => ({ ...c, learn: [...c.learn], duration: null, fee: null, eligibility: null, batches: [] }));
+  const courses: View[] = api
+    ? api.map((c) => ({ ...c, duration: c.duration ?? undefined, fee: c.fee ?? undefined, eligibility: c.eligibility ?? undefined }))
+    : fallback.map((c) => ({ ...c, batches: [] }));
   return (
-    <ul className="grid gap-4 md:grid-cols-2">
+    <ul className="grid items-start gap-4 md:grid-cols-2">
       {courses.map((c) => (
         <li key={c.slug} id={c.slug} className="scroll-mt-28 rounded-3xl bg-navy-50 p-7">
+          {c.comingSoon && <span className="mb-3 inline-block rounded-full bg-navy-900 px-3 py-1 text-xs font-medium text-white">Coming soon</span>}
           <h3 className="font-display text-2xl text-navy-950">{c.name}</h3>
           <p className="mt-2 text-navy-800">{c.summary}</p>
-          {(c.duration || c.fee || c.eligibility) && (
+          {(c.duration || c.fee || c.eligibility || c.nextBatch) && (
             <dl className="mt-5 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
               {c.duration && (
                 <>
                   <dt className="text-muted">Duration</dt>
                   <dd className="text-navy-950">{c.duration}</dd>
+                </>
+              )}
+              {c.timing && (
+                <>
+                  <dt className="text-muted">Timing</dt>
+                  <dd className="text-navy-950">{c.timing}</dd>
+                </>
+              )}
+              {c.nextBatch && (
+                <>
+                  <dt className="text-muted">Next batch</dt>
+                  <dd className="text-navy-950">{c.nextBatch}</dd>
                 </>
               )}
               {c.fee && (
@@ -45,9 +62,16 @@ export async function CourseList({ fallback }: { fallback: Fallback }) {
                   <dd className="text-navy-950">{c.eligibility}</dd>
                 </>
               )}
+              {c.award && (
+                <>
+                  <dt className="text-muted">Certificate</dt>
+                  <dd className="text-navy-950">{c.award}</dd>
+                </>
+              )}
             </dl>
           )}
-          <ul className="mt-5 space-y-2">
+          <p className="mt-6 text-sm font-medium text-navy-950">{c.comingSoon ? "What it will cover" : "What you learn"}</p>
+          <ul className="mt-3 space-y-2">
             {c.learn.map((l) => (
               <li key={l} className="flex gap-3 text-navy-900">
                 <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-navy-900" />

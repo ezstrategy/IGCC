@@ -4,6 +4,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Breadcrumbs } from "@/components/page/PageHero";
 import { FacetDiagram } from "@/components/home/FacetDiagram";
 import { VerifyForm } from "@/components/home/VerifyForm";
+import { REPORT_NUMBER_EXAMPLE } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Verify a report",
@@ -39,7 +40,11 @@ export default function VerifyPage() {
         <div className="container-site grid gap-4 md:grid-cols-2">
           <div className="rounded-3xl bg-navy-50 p-7">
             <h2 className="font-display text-2xl text-navy-950">Where to find the number</h2>
-            <p className="mt-2 leading-relaxed text-navy-800">The report number is printed on your IGCC report. Type it exactly as shown.</p>
+            <p className="mt-2 leading-relaxed text-navy-800">The report number is printed on your IGCC report, and the QR code on the report links to it. Type it exactly as shown.</p>
+            <p className="mt-4 font-mono text-lg text-navy-950">{REPORT_NUMBER_EXAMPLE}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              IGCC, then the branch (CLT Calicut, TSR Thrissur), the report type (J jewellery, D diamond, G gemstone), the year and a serial number.
+            </p>
           </div>
           <div className="rounded-3xl bg-navy-50 p-7">
             <h2 className="font-display text-2xl text-navy-950">If it does not match</h2>

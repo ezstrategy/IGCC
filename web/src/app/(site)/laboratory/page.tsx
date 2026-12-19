@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { services } from "@/content/site";
+import { services, reportTypes } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHero } from "@/components/page/PageHero";
 import { ServiceGrid } from "@/components/page/ServiceGrid";
@@ -37,6 +37,15 @@ export default function LaboratoryPage() {
           <div className="mt-8">
             <ServiceGrid items={services.certification} />
           </div>
+          <h2 className="mt-16 font-display text-display-3 text-navy-950">Reports we issue</h2>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {reportTypes.map((r) => (
+              <li key={r.code} className="rounded-3xl bg-navy-50 p-7">
+                <h3 className="font-display text-2xl text-navy-950">{r.name}</h3>
+                <p className="mt-2 leading-relaxed text-navy-800">{r.text}</p>
+              </li>
+            ))}
+          </ul>
           <h2 className="mt-16 font-display text-display-3 text-navy-950">Trade services</h2>
           <div className="mt-8">
             <ServiceGrid items={services.trade} />

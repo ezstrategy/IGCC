@@ -33,8 +33,8 @@ export function Divisions() {
           <div className="flex flex-1 flex-col p-8 md:p-12">
             <h2 className="font-display text-display-3">Gemology, taught next to a working laboratory.</h2>
             <p className="mt-5 max-w-lg leading-relaxed text-navy-800">
-              Courses in diamond grading, gemology and jewellery design, with practical training, internships and
-              career support.
+              A two-month Professional Diamond Grading Course in a working certification lab. Next batch starts 11 January
+              2027 in Calicut.
             </p>
             <div className="mt-auto pt-10">
               <TextLink href="/school">Explore the school</TextLink>

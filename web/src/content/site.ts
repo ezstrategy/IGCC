@@ -126,14 +126,64 @@ export const services: { certification: readonly Service[]; trade: readonly Serv
 
 export const allServices = [...services.certification, ...services.trade];
 
-export const programmes = [
-  { slug: "diamond-grading", name: "Professional diamond grading", summary: "Grading diamonds the way a laboratory does.", learn: ["The four Cs and how each is assessed", "Working with a loupe, microscope and grading tools", "Reading and writing a grading report"] },
-  { slug: "gemology", name: "Gemology", summary: "Identifying gemstones and understanding their properties.", learn: ["Gem species and their properties", "Identification with standard gem instruments", "Recognising synthetics, simulants and treatments"] },
-  { slug: "laboratory-training", name: "Practical laboratory training", summary: "Time at the bench with laboratory instruments.", learn: ["Supervised work on real stones", "Laboratory routines and record keeping"] },
-  { slug: "jewellery-design", name: "Jewellery design", summary: "Designing jewellery from sketch to finished concept.", learn: ["Sketching and rendering", "Designing around stones and settings"] },
-  { slug: "internships", name: "Internships", summary: "Working placements inside IGCC's laboratory.", learn: ["Hands-on work alongside IGCC gemologists"] },
-  { slug: "careers", name: "Career and placement assistance", summary: "Support in moving from the classroom into the trade.", learn: ["Guidance on roles in laboratories and the jewellery trade"] },
+export type Programme = {
+  slug: string;
+  name: string;
+  summary: string;
+  learn: readonly string[];
+  duration?: string;
+  timing?: string;
+  fee?: string;
+  eligibility?: string;
+  nextBatch?: string;
+  award?: string;
+  comingSoon?: boolean;
+};
+
+/** Course details as published by IGCC on courses.igcc.in (read 2026-12-19). */
+export const programmes: readonly Programme[] = [
+  {
+    slug: "diamond-grading",
+    name: "Professional Diamond Grading Course",
+    summary: "Learn to grade diamonds in a working certification lab, with real stones and instruments.",
+    duration: "2 months, Monday to Friday",
+    timing: "10 am to 12:30 pm",
+    fee: "₹30,000 in total. This includes the ₹5,000 admission fee; the balance of ₹25,000 is paid as agreed with the office.",
+    eligibility: "No experience needed. The course starts from the basics and suits beginners, jewellery shop staff and family business owners.",
+    nextBatch: "11 January 2027 at IGCC Calicut. Seats are limited. A Thrissur batch is planned for later.",
+    award: "IGCC Certificate of Completion with a unique number and a QR code for online verification.",
+    learn: [
+      "Diamond fundamentals: formation, crystal structure, properties and the journey from mine to market",
+      "Tools of the lab: 10× loupe, microscope, tweezers, scales, gauges and testers",
+      "Carat and measurement: weighing, measuring and estimating weight for loose and mounted stones",
+      "Colour grading: the D to Z scale, master stones, lighting and fluorescence",
+      "Clarity grading: inclusions and blemishes, plotting, and grading from FL to I",
+      "Cut, shapes and proportions: round brilliant and fancy shapes, symmetry and polish",
+      "Natural, lab-grown and simulants: telling CVD, HPHT and natural diamonds apart, plus moissanite, CZ and treatments",
+      "Grading reports and jewellery: reading and writing reports, and checking diamonds set in jewellery",
+    ],
+  },
+  {
+    slug: "jewellery-design",
+    name: "Jewellery Designing: Hand Sketching",
+    summary: "Freehand jewellery design, from first sketch to a finished portfolio.",
+    comingSoon: true,
+    learn: ["Freehand sketching of rings, pendants and earrings", "Shading for metals and stones", "Building a design portfolio"],
+  },
+];
+
+/** WhatsApp number for course admissions, from courses.igcc.in. */
+export const ADMISSIONS_WHATSAPP = { display: "+91 62824 49448", href: "https://wa.me/916282449448" };
+
+/** Report types IGCC issues (confirmed by IGCC, 2026-12-19). */
+export const reportTypes = [
+  { code: "J", name: "Jewellery Report", text: "For finished jewellery and the stones set in it." },
+  { code: "D", name: "Diamond Grading Report", text: "For loose diamonds, natural or laboratory-grown." },
+  { code: "G", name: "Gemstone Identification Report", text: "For coloured gemstones." },
 ] as const;
+
+/** Example of IGCC's report number format: IGCC-{branch}-{type}-{year}-{serial} (confirmed 2026-12-19). */
+export const REPORT_NUMBER_EXAMPLE = "IGCC-CLT-D-26-000123";
 
 export type Article = { slug: string; title: string; summary: string; body: { heading?: string; text: string }[]; image: { src: string; alt: string } };
 
