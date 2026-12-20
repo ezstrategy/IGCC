@@ -8,6 +8,7 @@ DIR=${BACKUP_DIR:-/var/backups/igcc}
 KEEP_DAYS=${KEEP_DAYS:-30}
 mkdir -p "$DIR"
 FILE="$DIR/igcc-$(date +%Y%m%d-%H%M).sql.gz"
-docker compose -f docker-compose.yml --env-file .env exec -T db pg_dump -U igcc --no-owner igcc | gzip > "$FILE"
+# No -f: compose uses docker-compose.yml, or COMPOSE_FILE from .env (igcc-one setup).
+docker compose --env-file .env exec -T db pg_dump -U igcc --no-owner igcc | gzip > "$FILE"
 find "$DIR" -name 'igcc-*.sql.gz' -mtime +"$KEEP_DAYS" -delete
 echo "Backup written: $FILE"

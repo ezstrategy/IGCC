@@ -1,0 +1,23 @@
+# Add-on for running IGCC 2.0 on the shared Lightsail server "igcc-one",
+# next to courses.igcc.in and the IGCC ONE lab app. See IGCC-ONE-SERVER.md.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.igcc-one.yml --env-file .env up -d --build
+#
+# What it changes from docker-compose.yml:
+# - The stack's own Caddy does not start. The server has ONE Caddy (installed on the
+#   server itself) that owns ports 80/443 for every site; Caddyfile.igcc-one is its
+#   IGCC 2.0 part.
+# - The website and API are published only on 127.0.0.1 (not reachable from outside),
+#   on ports 3100 and 4100, so they never clash with IGCC ONE (3000/4000 by default).
+# - The project name is fixed, so containers, volumes and backups are clearly IGCC 2.0's.
+name: igcc-site
+
+services:
+  caddy:
+    profiles: ["own-caddy"]   # off on igcc-one; the server's Caddy is used instead
+
+  web:
+    ports: ["127.0.0.1:3100:3000"]
+
+  api:
+    ports: ["127.0.0.1:4100:4000"]

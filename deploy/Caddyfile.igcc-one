@@ -1,0 +1,87 @@
+# IGCC 2.0 sites for the SHARED server "igcc-one" (35.154.222.189).
+# This file is the IGCC 2.0 part of the server's one Caddy (installed on the server,
+# not in Docker). Copy it to /etc/caddy/sites/igcc-site.caddy. See IGCC-ONE-SERVER.md.
+#
+# The main /etc/caddy/Caddyfile holds the global options and imports every site file:
+#
+#   {
+#   	email admin@igcc.in
+#   	servers {
+#   		trusted_proxies static <Cloudflare ranges, copy from deploy/Caddyfile>
+#   		client_ip_headers CF-Connecting-IP
+#   	}
+#   }
+#   import /etc/caddy/sites/*.caddy
+#
+# courses.igcc.in and one.igcc.in (IGCC ONE) get their own files in the same folder.
+#
+# Certificates: a Cloudflare Origin Certificate for igcc.in and *.igcc.in, saved as
+# /etc/caddy/cf-origin.pem and /etc/caddy/cf-origin.key. It works before and after the
+# DNS switch, so there is no certificate gap on launch day. Needs Cloudflare SSL
+# "Full (strict)" for these hostnames and the orange cloud (proxied) on each record.
+
+(igcc_common) {
+	tls /etc/caddy/cf-origin.pem /etc/caddy/cf-origin.key
+	encode zstd gzip
+	header -Server
+}
+
+# ---- Staging (step 5 of the plan). Remove once the live hostnames below are on. ----
+staging.igcc.in {
+	import igcc_common
+	header X-Robots-Tag "noindex, nofollow"
+	reverse_proxy 127.0.0.1:3100
+}
+
+api-staging.igcc.in {
+	import igcc_common
+	header X-Robots-Tag "noindex, nofollow"
+	reverse_proxy 127.0.0.1:4100 {
+		header_up X-Real-IP {client_ip}
+	}
+}
+
+admin-staging.igcc.in {
+	import igcc_common
+	header X-Robots-Tag "noindex, nofollow"
+	@root path /
+	rewrite @root /admin
+	reverse_proxy 127.0.0.1:3100
+}
+
+# ---- Live hostnames (launch day, step 8). Uncomment then. ----
+# igcc.in {
+# 	import igcc_common
+# 	redir https://www.igcc.in{uri} permanent
+# }
+#
+# www.igcc.in {
+# 	import igcc_common
+# 	reverse_proxy 127.0.0.1:3100
+# }
+#
+# admin.igcc.in {
+# 	import igcc_common
+# 	header X-Robots-Tag "noindex, nofollow"
+# 	@root path /
+# 	rewrite @root /admin
+# 	reverse_proxy 127.0.0.1:3100
+# }
+#
+# api.igcc.in {
+# 	import igcc_common
+# 	header X-Robots-Tag "noindex, nofollow"
+# 	reverse_proxy 127.0.0.1:4100 {
+# 		header_up X-Real-IP {client_ip}
+# 	}
+# }
+#
+# verify.igcc.in {
+# 	import igcc_common
+# 	redir https://www.igcc.in/verify{query} permanent
+# }
+#
+# academy.igcc.in {
+# 	import igcc_common
+# 	redir https://www.igcc.in/school permanent
+# }
