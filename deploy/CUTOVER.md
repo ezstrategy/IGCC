@@ -23,8 +23,10 @@ to switch back to until the new site passes acceptance.
 
 ## 1. Staging (new server, no effect on the live site)
 
-1. Provision a small Linux server (2 vCPU, 4 GB) with Docker. Keep it
-   separate from the current www.igcc.in server.
+1. Chosen server: the existing Lightsail "igcc-one" (8 GB), shared with
+   courses.igcc.in and IGCC ONE. Follow deploy/IGCC-ONE-SERVER.md for that
+   setup; the steps below are for a server of its own. Never use the current
+   www.igcc.in server (Server1).
 2. `git clone` this repository, `cp deploy/.env.example deploy/.env`, fill in
    secrets (`openssl rand -hex 32` for JWT_SECRET and HASH_SALT).
 3. In `deploy/Caddyfile`, use staging hostnames (staging.igcc.in,
